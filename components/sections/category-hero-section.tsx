@@ -4,7 +4,6 @@ import Link from "next/link";
 import Image from "next/image";
 import { ArrowRight, Globe } from "lucide-react";
 import { m } from "framer-motion";
-import { useState, useEffect, useRef } from "react";
 import { STATIC_CATEGORIES } from "@/lib/categories";
 
 export function CategoryHeroSection({ 
@@ -19,47 +18,22 @@ export function CategoryHeroSection({
   categoryLabel?: string;
 }) {
   const categories = STATIC_CATEGORIES;
-  const videoRef = useRef<HTMLVideoElement>(null);
-
-  useEffect(() => {
-    if (videoRef.current) {
-      videoRef.current.muted = true;
-      videoRef.current.play().catch(error => {
-        console.warn("Autoplay was prevented:", error);
-      });
-    }
-  }, []);
 
   return (
     <section className="relative w-full h-[100dvh] overflow-hidden flex flex-col justify-between">
-      {/* Background Video or Image */}
+      {/* Background Image */}
       <div className="absolute inset-0 z-0">
-        {bgImage ? (
-          <Image
-            src={bgImage}
-            alt="Hero Background"
-            fill
-            className="object-cover object-center"
-            priority
-          />
-        ) : (
-          <video
-            ref={videoRef}
-            autoPlay
-            loop
-            muted
-            playsInline
-            preload="auto"
-            className="w-full h-full object-cover object-[65%_center] md:object-center"
-            poster="/hero-fallback.webp"
-          >
-            <source src="/hero.mp4" type="video/mp4" />
-            <source src="/hero.webm" type="video/webm" />
-            Your browser does not support the video tag.
-          </video>
-        )}
-        {/* Overlay for better text readability */}
-        <div className="absolute inset-0 bg-black/20 bg-gradient-to-b from-black/5 via-transparent to-black/20" />
+        <Image
+          src={bgImage || "/images/hero-warehouse.png"}
+          alt="Marine engine spare parts and industrial machinery warehouse"
+          fill
+          sizes="100vw"
+          className="object-cover object-center"
+          priority
+        />
+        {/* Overlay for better text and navigation readability */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/10 to-black/30" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/20 to-transparent" />
       </div>
 
       {/* Main Content */}
