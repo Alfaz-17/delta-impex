@@ -13,11 +13,11 @@ const whyChooseUsPoints = [
   },
   {
     title: "Technical Excellence",
-    description: "Internationally recognized as technically competent suppliers with abundant experience since 1965.",
+    description: "Internationally recognized suppliers from Bhavnagar, Gujarat with abundant maritime sourcing expertise near Alang Ship Recycling Yard.",
   },
   {
     title: "Global Reach",
-    description: "Most reputed supplier from India to worldwide shipping industry and power plants with 5000+ successful deliveries.",
+    description: "Trusted supplier from India to worldwide shipping fleets and power plants with dispatch to 150+ major ports.",
   },
 ];
 

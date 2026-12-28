@@ -3,14 +3,13 @@ import connectToDatabase from "@/lib/mongodb";
 import Product from "@/lib/models/Product";
 import Division from "@/lib/models/Division";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { authOptions } from "@/lib/auth";
 import mongoose from "mongoose";
 import { STATIC_CATEGORIES } from "@/lib/categories";
 
 export const revalidate = 120;
 
 const DIVISION_SLUG_ALIASES: Record<string, string[]> = {
-  "ro-solutions": ["ro-solutions"],
   "marine-industrial": ["marine-industrial"],
 };
 

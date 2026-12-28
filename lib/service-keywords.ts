@@ -5,6 +5,7 @@ export type ServiceKeywordPage = {
   intro: string;
   summary: string;
   points: string[];
+  brands: string[];
 };
 
 export const SERVICE_KEYWORD_PAGES: ServiceKeywordPage[] = [
@@ -13,60 +14,64 @@ export const SERVICE_KEYWORD_PAGES: ServiceKeywordPage[] = [
     keyword: "marine engine spare parts",
     title: "Marine Engine Spare Parts",
     intro:
-      "Delta Impex supplies marine engine spare parts for main and auxiliary engines with global sourcing and inspection-first quality checks.",
+      "Delta Impex supplies tested new, reconditioned, and reusable marine engine spare parts for main propulsion and auxiliary diesel engines from Bhavnagar & Alang, India.",
     summary:
-      "We support shipowners, fleet operators, and technical managers with fast availability for critical marine parts and components.",
+      "We support shipowners, fleet operators, and marine engineers worldwide with fast sourcing of cylinder liners, cylinder heads, pistons, crankshafts, connecting rods, bearings, and fuel injection assemblies.",
     points: [
-      "Main engine and auxiliary engine spares",
-      "Turbochargers, pumps, purifiers, and separators",
-      "New, used, and reconditioned sourcing options",
-      "Worldwide dispatch and technical support",
+      "Two-stroke & four-stroke main propulsion and auxiliary engine spares",
+      "Crankshafts, cylinder heads, liners, pistons, camshafts & bearings",
+      "New OEM surplus, reconditioned, and inspected second-hand stock",
+      "NDT verification, dimensional inspection & dispatch to 150+ ports",
     ],
+    brands: ["MAN B&W", "Wärtsilä", "Sulzer", "Caterpillar", "MaK", "Mitsubishi", "Yanmar", "Daihatsu"],
   },
   {
-    slug: "ro-water-treatment-plants",
-    keyword: "RO water treatment plants",
-    title: "RO Water Treatment Plants",
+    slug: "marine-generator-sets-power-systems",
+    keyword: "marine diesel generator sets",
+    title: "Marine & Industrial Generator Sets",
     intro:
-      "Delta Impex delivers RO water treatment plants for marine and industrial applications with dependable desalination performance.",
+      "Delta Impex exports marine generator sets, emergency gensets, and heavy-duty industrial diesel power systems built for continuous maritime and land-based operation.",
     summary:
-      "Our RO systems help convert seawater and process water into clean usable freshwater in coastal and industrial environments.",
+      "From auxiliary shipboard gensets to industrial power plant installations, every unit is inspected, load-tested, and prepared for reliable performance across harsh operating environments.",
     points: [
-      "Reverse osmosis plants and membrane systems",
-      "Pre-treatment and post-treatment modules",
-      "Industrial and marine-ready configurations",
-      "Maintenance support and replacement components",
+      "Marine auxiliary generator sets and emergency generator units",
+      "Industrial diesel generator sets and high-output alternators",
+      "Complete engine-alternator packages and control panel spares",
+      "Comprehensive mechanical inspection and global container shipping",
     ],
-  },
-  {
-    slug: "industrial-machinery-spares",
-    keyword: "industrial machinery spares",
-    title: "Industrial Machinery Spares",
-    intro:
-      "Delta Impex provides industrial machinery spares for heavy-duty operations, power systems, and technical infrastructure projects.",
-    summary:
-      "We source and deliver performance-focused machinery components to reduce downtime and improve reliability.",
-    points: [
-      "Engine and generator spare components",
-      "Industrial pump and filtration assemblies",
-      "Requirement-based sourcing and validation",
-      "Fast response for urgent procurement",
-    ],
+    brands: ["Caterpillar", "Cummins", "Kohler", "Perkins", "Yanmar", "Daihatsu", "Deutz", "Volvo Penta"],
   },
   {
     slug: "ship-engine-overhaul-parts",
     keyword: "ship engine overhaul parts",
-    title: "Ship Engine Overhaul Parts",
+    title: "Engine Overhaul, Rebuilding & NDT Inspection",
     intro:
-      "Delta Impex supplies ship engine overhaul parts for planned maintenance and emergency vessel servicing.",
+      "Delta Impex provides ship engine overhaul kits, precision rebuilding components, and workshop-inspected machinery assemblies for planned dry-dockings and urgent breakdowns.",
     summary:
-      "Our team helps technical departments source precise overhaul kits and rotating components with quality-focused verification.",
+      "Strategically positioned near the Alang Ship Recycling Yard, our technical team oversees systematic dismantling, cleaning, non-destructive testing (NDT), valve seat grinding, and bench verification.",
     points: [
-      "Overhaul kits, gaskets, and precision internals",
-      "Critical rotating and wear components",
-      "Compatibility checks by engine model",
-      "Reliable export-ready global shipping",
+      "Complete overhaul kits, piston rings, gaskets, valves & bearings",
+      "Magnetic particle & ultrasonic NDT crack detection on crankshafts and heads",
+      "Fuel injection pump and governor calibration support",
+      "Rapid emergency air-freight dispatch to minimize vessel downtime",
     ],
+    brands: ["MAN B&W", "Sulzer", "Wärtsilä", "MaK", "Mitsubishi", "Hanshin", "MTU"],
+  },
+  {
+    slug: "industrial-machinery-spares",
+    keyword: "marine turbochargers purifiers pumps",
+    title: "Turbochargers, Purifiers & Industrial Machinery",
+    intro:
+      "Delta Impex supplies marine turbochargers, fuel & lube oil purifiers, 30-bar air compressors, heat exchangers, and industrial pumping systems worldwide.",
+    summary:
+      "We keep ship engine rooms and industrial plants operating smoothly with verified rotating machinery, separation equipment, and auxiliary spare assemblies ready in stock.",
+    points: [
+      "Complete turbochargers, rotors, nozzle rings & cartridge assemblies",
+      "HFO, diesel oil & lube oil centrifugal purifiers and spares",
+      "30-bar starting air compressors, fresh water generators & plate coolers",
+      "Heavy industrial pumps, valves, and electrical engine-room spares",
+    ],
+    brands: ["ABB", "Napier", "Mitsubishi MET", "Alfa Laval", "Westfalia", "Sperre", "Tanabe"],
   },
 ];
 

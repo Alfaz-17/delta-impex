@@ -8,20 +8,18 @@ export async function GET(req: NextRequest) {
   try {
     await connectToDatabase();
 
-    // 1. Update Divisions
+    // 1. Update Division
     await Division.updateOne({ slug: "marine-industrial" }, { imageUrl: "/images/seeding/div-marine.png" });
-    await Division.updateOne({ slug: "ro-solutions" }, { imageUrl: "/images/seeding/div-ro.png" });
 
     // 2. Update Categories
     const catMap = [
       { name: "Inboard Engines", img: "/images/seeding/cat-inboard.png" },
       { name: "Turbochargers", img: "/images/seeding/cat-turbo.png" },
       { name: "Marine Gensets", img: "/images/seeding/cat-gensets.png" },
-      { name: "Fuel Water Separators", img: "/images/seeding/cat-filtration.png" },
       { name: "Oil Filtration", img: "/images/seeding/cat-filtration.png" },
       { name: "Gasket Kits", img: "/images/seeding/cat-gaskets.png" },
-      { name: "Outboard Motors", img: "/images/seeding/cat-inboard.png" }, // Reusing for now
-      { name: "Industrial Generators", img: "/images/seeding/cat-gensets.png" }, // Reusing for now
+      { name: "Outboard Motors", img: "/images/seeding/cat-inboard.png" },
+      { name: "Industrial Generators", img: "/images/seeding/cat-gensets.png" },
     ];
 
     for (const item of catMap) {

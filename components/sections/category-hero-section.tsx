@@ -6,81 +6,96 @@ import { ArrowRight, Globe } from "lucide-react";
 import { m } from "framer-motion";
 import { STATIC_CATEGORIES } from "@/lib/categories";
 
-export function CategoryHeroSection({ 
-  heading, 
-  subheading, 
+export function CategoryHeroSection({
+  heading,
+  subheading,
   bgImage,
-  categoryLabel
-}: { 
-  heading?: string; 
-  subheading?: string; 
-  bgImage?: string; 
+  categoryLabel,
+}: {
+  heading?: string;
+  subheading?: string;
+  bgImage?: string;
   categoryLabel?: string;
 }) {
   const categories = STATIC_CATEGORIES;
 
   return (
-    <section className="relative w-full h-[100dvh] overflow-hidden flex flex-col justify-between">
+    <section className="relative w-full min-h-[640px] h-[95dvh] max-h-[920px] overflow-hidden flex flex-col justify-between">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
           src={bgImage || "/images/hero-warehouse.png"}
-          alt="Marine engine spare parts and industrial machinery warehouse"
+          alt="Marine engine spare parts, crankshafts, and industrial machinery warehouse"
           fill
           sizes="100vw"
           className="object-cover object-center"
           priority
         />
-        {/* Overlay for better text and navigation readability */}
-        <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/10 to-black/30" />
-        <div className="absolute inset-0 bg-gradient-to-r from-black/55 via-black/20 to-transparent" />
+        {/* Overlay for navigation and text contrast */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/65 via-black/15 to-black/40" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/65 via-black/25 to-transparent" />
       </div>
 
       {/* Main Content */}
-      <div className="relative z-10 flex-1 flex flex-col items-start justify-center text-left px-6 md:px-12 lg:px-24 pt-0">
+      <div className="relative z-10 flex-1 flex flex-col items-start justify-center text-left px-6 md:px-12 lg:px-24 pt-24 pb-6">
         <m.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.8, ease: [0.16, 1, 0.3, 1] }}
-          className="max-w-2xl space-y-3"
+          transition={{ duration: 0.7, ease: [0.16, 1, 0.3, 1] }}
+          className="max-w-xl space-y-4"
         >
-          <div className="space-y-1">
-            <h1 className="font-display text-slate-100 text-2xl md:text-4xl lg:text-5xl uppercase leading-[1] tracking-tighter drop-shadow-lg">
-              {heading ? heading.split('\n').map((line, i) => (
-                <span key={i}>{line}<br /></span>
-              )) : (
+          <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 bg-white/10 backdrop-blur-md border border-white/15">
+            <span className="w-1.5 h-1.5 rounded-full bg-accent-blue animate-pulse" />
+            <span className="font-tech text-[9px] font-bold uppercase tracking-[0.25em] text-slate-200">
+              Bhavnagar &amp; Alang • Global Export
+            </span>
+          </div>
+
+          <div className="space-y-2">
+            <h1 className="font-display font-bold text-slate-100 text-3xl sm:text-4xl md:text-5xl uppercase leading-[0.98] tracking-tight drop-shadow-lg">
+              {heading ? (
+                heading.split("\n").map((line, i) => (
+                  <span key={i}>
+                    {line}
+                    <br />
+                  </span>
+                ))
+              ) : (
                 <>
-                  Marine & <br />
-                  <span className="text-accent-blue italic">Industrial</span> <br />
+                  Marine &amp; <br />
+                  <span className="text-accent-blue italic">Industrial</span>{" "}
+                  <br />
                   Suppliers
                 </>
               )}
             </h1>
-            {subheading && (
-              <p className="text-slate-300 text-sm md:text-base max-w-md mt-4 font-tech tracking-wider uppercase opacity-80">
-                {subheading}
-              </p>
-            )}
+            <p className="text-slate-200/90 text-xs sm:text-sm md:text-base max-w-lg pt-1 leading-relaxed drop-shadow">
+              {subheading ||
+                "Tested new, reconditioned, and reusable marine propulsion engines, diesel generator sets, crankshafts, and ship spare parts."}
+            </p>
           </div>
 
           <m.div
             initial={{ opacity: 0, y: 10 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ delay: 0.3, duration: 0.8 }}
-            className="flex flex-wrap items-center gap-3"
+            transition={{ delay: 0.25, duration: 0.6 }}
+            className="flex flex-wrap items-center gap-3 pt-1"
           >
             <Link
               href="/products"
-              className="px-7 py-3 bg-accent text-white font-display font-bold uppercase text-[10px] tracking-widest transition-all hover:bg-accent-blue shadow-lg hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 group"
+              className="px-6 py-3 bg-accent text-white font-display font-bold uppercase text-[10px] tracking-widest transition-all hover:bg-accent-blue shadow-lg hover:-translate-y-0.5 active:translate-y-0 flex items-center gap-2 group"
             >
-              Explore
-              <ArrowRight size={16} className="group-hover:translate-x-1 transition-transform" />
+              Explore Inventory
+              <ArrowRight
+                size={15}
+                className="group-hover:translate-x-1 transition-transform"
+              />
             </Link>
             <Link
               href="/contact"
-              className="px-7 py-3 border border-accent/20 text-slate-200 backdrop-blur-md font-display font-bold uppercase text-[10px] tracking-widest hover:bg-accent hover:text-white transition-all"
+              className="px-6 py-3 border border-white/25 bg-black/25 text-slate-100 backdrop-blur-md font-display font-bold uppercase text-[10px] tracking-widest hover:bg-white hover:text-primary transition-all"
             >
-              Contact
+              Request Quote
             </Link>
           </m.div>
         </m.div>
@@ -88,62 +103,59 @@ export function CategoryHeroSection({
 
       {/* Bottom Category Display */}
       <m.div
-        initial={{ opacity: 0, y: 50 }}
+        initial={{ opacity: 0, y: 30 }}
         animate={{ opacity: 1, y: 0 }}
-        transition={{ delay: 0.6, duration: 1 }}
-        className="relative z-10 w-full bg-gradient-to-t from-black/95 to-transparent pb-8 pt-10 -mt-20 overflow-hidden"
+        transition={{ delay: 0.45, duration: 0.8 }}
+        className="relative z-10 w-full bg-gradient-to-t from-black/95 via-black/70 to-transparent pb-5 pt-6 overflow-hidden"
       >
-        <div className="max-w-[1400px] mx-auto px-6 mb-6">
+        <div className="max-w-[1400px] mx-auto px-6 mb-4">
           <div className="flex items-center gap-4">
-            <span className="h-px w-8 bg-accent/30" />
-            <p className="font-tech text-[9px] font-bold uppercase tracking-[0.3em] text-accent-blue">{categoryLabel || "Our Products Categories"}</p>
-            <span className="h-px flex-1 bg-accent/10" />
+            <span className="h-px w-8 bg-accent/40" />
+            <p className="font-tech text-[9px] font-bold uppercase tracking-[0.3em] text-accent-blue">
+              {categoryLabel || "Our Product Categories"}
+            </p>
+            <span className="h-px flex-1 bg-white/10" />
           </div>
         </div>
 
         {/* Marquee Container */}
         <div className="relative w-full">
-          {/* Edge fade masks */}
-          <div className="absolute left-0 top-0 bottom-0 w-32 bg-gradient-to-r from-black/80 to-transparent z-10 pointer-events-none" />
-          <div className="absolute right-0 top-0 bottom-0 w-32 bg-gradient-to-l from-black/80 to-transparent z-10 pointer-events-none" />
+          <div className="absolute left-0 top-0 bottom-0 w-16 md:w-28 bg-gradient-to-r from-black/80 to-transparent z-10 pointer-events-none" />
+          <div className="absolute right-0 top-0 bottom-0 w-16 md:w-28 bg-gradient-to-l from-black/80 to-transparent z-10 pointer-events-none" />
 
           <div className="marquee-track-right flex w-max">
-            {[...categories, ...categories].map((category, i) => (
-              <Link
-                key={`${category.slug}-${i}`}
-                href={`/products?category=${category.slug}`}
-                className="group flex flex-col items-center gap-2 text-center transition-all duration-300 flex-shrink-0 pr-20"
-              >
-                <div className="relative w-32 md:w-30 aspect-square flex items-center justify-center transition-all duration-500 bg-white shadow-lg rounded-[2rem] border border-white group-hover:border-accent group-hover:scale-105">
-                  {category.imageUrl ? (
-                    <div className="relative w-full h-full p-3">
-                      <Image
-                        src={category.imageUrl}
-                        alt={category.name}
-                        fill
-                        className="object-contain transition-all duration-500 group-hover:scale-110"
-                        sizes="(max-width: 768px) 128px, 120px"
-                        priority={i < 4}
-                      />
-                    </div>
-                  ) : (
-                    <Globe className="w-10 h-10 text-accent/60 group-hover:text-accent transition-colors" />
-                  )}
-                </div>
-                <span className="font-tech text-[9px] font-bold uppercase tracking-[0.2em] text-slate-200 group-hover:text-accent-blue transition-colors drop-shadow-sm px-1">
-                  {category.name}
-                </span>
-
-              </Link>
-            ))}
+            {[...categories, ...categories, ...categories, ...categories].map(
+              (category, i) => (
+                <Link
+                  key={`${category.slug}-${i}`}
+                  href={`/products?category=${category.slug}`}
+                  className="group flex flex-col items-center gap-2 text-center transition-all duration-300 flex-shrink-0 pr-8 md:pr-12"
+                >
+                  <div className="relative w-20 h-20 md:w-24 md:h-24 flex items-center justify-center transition-all duration-300 bg-white shadow-lg rounded-2xl border border-white group-hover:border-accent-blue group-hover:scale-105">
+                    {category.imageUrl ? (
+                      <div className="relative w-full h-full p-2.5">
+                        <Image
+                          src={category.imageUrl}
+                          alt={category.name}
+                          fill
+                          className="object-contain transition-all duration-300 group-hover:scale-110"
+                          sizes="(max-width: 768px) 80px, 96px"
+                          priority={i < 6}
+                        />
+                      </div>
+                    ) : (
+                      <Globe className="w-8 h-8 text-accent/60 group-hover:text-accent transition-colors" />
+                    )}
+                  </div>
+                  <span className="font-tech text-[9px] font-bold uppercase tracking-[0.18em] text-slate-200 group-hover:text-accent-blue transition-colors drop-shadow-sm px-1 whitespace-nowrap">
+                    {category.name}
+                  </span>
+                </Link>
+              )
+            )}
           </div>
         </div>
       </m.div>
-
-
-      {/* Decorative side brackets */}
-      <div className="absolute bottom-10 left-10 w-20 h-20 border-b border-l border-accent/20 pointer-events-none" />
-      <div className="absolute bottom-10 right-10 w-20 h-20 border-b border-r border-accent/20 pointer-events-none" />
     </section>
   );
 }

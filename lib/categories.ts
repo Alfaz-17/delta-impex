@@ -5,7 +5,7 @@ export type StaticCategory = {
   name: string;
   slug: string;
   imageUrl: string;
-  division: string; // "marine-industrial" or "ro-solutions"
+  division: "marine-industrial";
   divisionName: string;
 };
 
@@ -51,13 +51,6 @@ export const STATIC_CATEGORIES: StaticCategory[] = [
     imageUrl: "/category-assets/alternators-6.png",
     division: "marine-industrial",
     divisionName: "Marine & Industrial",
-  },
-  {
-    name: "RO Water Plant",
-    slug: "ro-water-plant",
-    imageUrl: "/category-assets/ro-system-8.png",
-    division: "ro-solutions",
-    divisionName: "RO Solutions",
   },
 ];
 

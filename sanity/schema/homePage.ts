@@ -102,20 +102,6 @@ export default defineType({
       options: { hotspot: true },
     }),
 
-    // --- Water Section ---
-    defineField({
-      name: 'waterTitle',
-      title: 'Water Section Title',
-      type: 'string',
-      initialValue: 'Water Treatment.',
-    }),
-    defineField({
-      name: 'waterSubtitle',
-      title: 'Water Section Subtitle',
-      type: 'string',
-      initialValue: 'Technical Highlights.',
-    }),
-
     // --- Brands Section ---
     defineField({
       name: 'brands',
@@ -132,55 +118,55 @@ export default defineType({
       ],
     }),
 
-    // --- Technology Section ---
+    // --- Workshop & Quality Assurance Section ---
     defineField({
       name: 'techLabel',
-      title: 'Tech Section Label',
+      title: 'Capabilities Section Label',
       type: 'string',
-      initialValue: 'Advanced Engineering',
+      initialValue: 'Workshop & Quality Assurance',
     }),
     defineField({
       name: 'techHeading',
-      title: 'Technology Heading',
+      title: 'Capabilities Heading',
       type: 'text',
-      initialValue: 'RO Water \nDesalination.',
+      initialValue: 'Overhauling &\nNDT Testing.',
     }),
     defineField({
       name: 'techDescription',
-      title: 'Technology Description',
+      title: 'Capabilities Description',
       type: 'text',
-      initialValue: 'We supply specialized RO systems for both marine and industrial use, designed to convert saline seawater into clean, safe, and potable freshwater.',
+      initialValue: 'Every engine assembly and spare part sourced near the Alang Ship Recycling Yard undergoes systematic dismantling, cleaning, dimensional metrology, and Non-Destructive Testing (NDT).',
     }),
     defineField({
       name: 'techSecondaryDescription',
-      title: 'Technology Secondary Description',
+      title: 'Capabilities Secondary Description',
       type: 'text',
-      initialValue: 'Our technology plays a vital role in regions where freshwater resources are limited, especially in coastal and industrial areas. We provide complete solutions including Reverse Osmosis plants, water treatment equipment, and specialized maintenance support.',
+      initialValue: 'Our workshop capabilities cover cylinder head reconditioning, valve seat grinding, crankshaft crack detection, fuel pump & governor bench verification, and seaworthy export packing for vessels and power plants worldwide.',
     }),
     defineField({
       name: 'techBadgeLabel',
       title: 'Tech Badge Label',
       type: 'string',
-      initialValue: 'Technical Standard',
+      initialValue: 'Inspection Protocol',
     }),
     defineField({
       name: 'techBadgeTitle',
       title: 'Tech Badge Title',
       type: 'string',
-      initialValue: 'ISO CERTIFIED',
+      initialValue: 'NDT & BENCH VERIFIED',
     }),
     defineField({
       name: 'techItems',
-      title: 'Technology Items',
+      title: 'Capabilities Items',
       type: 'array',
       of: [{ type: 'string' }],
       initialValue: [
-        "Seawater Desalination",
-        "Technical Maintenance",
-        "Advanced Filtration",
-        "Global Supply Chain",
-        "Industrial Scale",
-        "Marine Specialized"
+        "Main & Auxiliary Engines",
+        "N.D. Testing & Calibration",
+        "Crankshafts & Cylinder Heads",
+        "Turbochargers & Purifiers",
+        "Diesel Generator Sets",
+        "150+ Ports Global Dispatch"
       ],
     }),
 
@@ -209,13 +195,13 @@ export default defineType({
       name: 'seoTitle1',
       title: 'SEO Title 1',
       type: 'string',
-      initialValue: 'Global Supplier of Marine Spares & RO Systems',
+      initialValue: 'Marine Engines, Generator Sets & Ship Spares',
     }),
     defineField({
       name: 'seoContent1',
       title: 'SEO Content 1',
       type: 'text',
-      initialValue: 'Delta Impex is a leading provider of high-quality marine engine parts and industrial RO water treatment solutions. Based in India, we serve ship owners and industrial clients worldwide with technical expertise and reliable supply chains.',
+      initialValue: 'Delta Impex is a leading supplier and exporter of new, reconditioned, and used marine propulsion engines, diesel generator sets, crankshafts, turbochargers, and ship machinery spare parts from Bhavnagar & Alang, India.',
     }),
   ],
 })

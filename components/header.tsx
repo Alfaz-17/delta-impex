@@ -7,6 +7,7 @@ import { Menu, X, ChevronRight, ChevronDown, Phone, Mail, ArrowRight } from "luc
 import Image from "next/image";
 import { m, AnimatePresence } from "framer-motion";
 import { STATIC_CATEGORIES } from "@/lib/categories";
+import { SITE_INFO } from "@/lib/site";
 
 export function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -14,7 +15,6 @@ export function Header() {
   const [scrollProgress, setScrollProgress] = useState(0);
   const [activeDropdown, setActiveDropdown] = useState<string | null>(null);
   const [expandedMobileId, setExpandedMobileId] = useState<string | null>(null);
-  const [navData, setNavData] = useState<any[]>([]);
   const pathname = usePathname();
   const isHome = pathname === "/";
 
@@ -39,61 +39,50 @@ export function Header() {
     }
   }, [isMenuOpen]);
 
-  useEffect(() => {
-    const fetchNavData = async () => {
-      try {
-        const divRes = await fetch("/api/divisions");
-        const divisions = await divRes.json();
-        
-        const structuredData = divisions.map((div: any) => ({
-          ...div,
-          categories: STATIC_CATEGORIES.filter((cat) => cat.division === div.slug)
-        }));
-        setNavData(structuredData);
-      } catch (error) {
-        console.error("Error fetching nav data:", error);
-      }
-    };
-    fetchNavData();
-  }, []);
-
   const navLinks = [
     { label: "Home", href: "/" },
     { label: "About", href: "/about" },
     {
       label: "Products",
       dropdownId: "products",
-      divisions: navData
+      categories: STATIC_CATEGORIES,
     },
+    { label: "Services", href: "/services" },
     { label: "New Arrivals", href: "/new-arrivals" },
-    { label: "Contact", href: "/contact" }
+    { label: "Contact", href: "/contact" },
   ];
 
   return (
     <header className="fixed top-0 left-0 right-0 z-[100]">
-      <nav className={`max-w-full mx-auto px-6 lg:px-12 transition-all duration-500 relative overflow-visible py-6 ${
-        isScrolled 
-          ? "bg-primary shadow-md border-b border-white/10" 
-          : isHome 
-            ? "bg-transparent border-b border-white/0" 
-            : "bg-primary shadow-md border-b border-white/10"
-      }`}>
-        {/* Glow line */}
-        <div className={`absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-accent-blue/40 to-transparent transition-all duration-500 ${isScrolled ? "opacity-100" : "opacity-0"}`} />
-        <div className={`absolute inset-0 bg-gradient-to-b from-accent-blue/8 to-transparent pointer-events-none transition-all duration-500 ${isScrolled ? "opacity-100" : "opacity-0"}`} />
+      <nav
+        className={`max-w-full mx-auto px-6 lg:px-12 transition-all duration-500 relative overflow-visible py-3.5 md:py-4 ${
+          isScrolled
+            ? "bg-primary shadow-md border-b border-white/10"
+            : isHome
+              ? "bg-transparent border-b border-white/0"
+              : "bg-primary shadow-md border-b border-white/10"
+        }`}
+      >
+        <div
+          className={`absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-accent-blue/40 to-transparent transition-all duration-500 ${
+            isScrolled ? "opacity-100" : "opacity-0"
+          }`}
+        />
 
-        {/* Scroll Progress Bar (Moved to Bottom) */}
+        {/* Scroll Progress Bar */}
         <m.div
           className="absolute bottom-0 left-0 right-0 h-[3px] origin-left z-[110] bg-accent-blue shadow-[0_0_10px_rgba(91,155,213,0.5)]"
           style={{ scaleX: scrollProgress }}
         />
 
-        <div className="flex items-center justify-between h-[60px] relative z-10">
-
+        <div className="flex items-center justify-between h-[52px] relative z-10">
           {/* Logo */}
           <div className="flex items-center">
-            <Link href="/" className="relative h-10 w-32 md:w-48 lg:w-56 transition-transform hover:scale-105 duration-300">
-              <div className="absolute top-1/2 -translate-y-1/2 left-0 w-[300px] h-[150px] md:w-[450px] md:h-[200px] mt-2 pointer-events-none">
+            <Link
+              href="/"
+              className="relative h-10 w-36 md:w-44 transition-transform hover:scale-105 duration-300"
+            >
+              <div className="absolute top-1/2 -translate-y-1/2 left-0 w-[200px] h-[85px] md:w-[250px] md:h-[105px] mt-1 pointer-events-none">
                 <Image
                   src="/logo.webp"
                   alt="Delta Impex Logo"
@@ -106,15 +95,14 @@ export function Header() {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-10 absolute left-1/2 -translate-x-1/2">
-            {navLinks.map((link, i) => {
+          <nav className="hidden lg:flex items-center gap-8 xl:gap-10 absolute left-1/2 -translate-x-1/2">
+            {navLinks.map((link) => {
               const isActive = pathname === link.href;
-              const linkClasses = `text-[10px] font-black uppercase tracking-[0.3em] transition-all group relative ${
-                isActive ? "text-white" : "text-white/70 hover:text-white"
+              const linkClasses = `text-[10px] font-black uppercase tracking-[0.25em] transition-all group relative whitespace-nowrap ${
+                isActive ? "text-white" : "text-white/75 hover:text-white"
               }`;
 
               if (link.dropdownId) {
-                const isProducts = link.dropdownId === "products";
                 return (
                   <div
                     key={link.dropdownId}
@@ -123,11 +111,13 @@ export function Header() {
                     className="relative group"
                   >
                     <Link href="/products" className={linkClasses}>
-                      <span className="flex items-center gap-2">
+                      <span className="flex items-center gap-1.5">
                         {link.label}
                         <ChevronDown
                           size={12}
-                          className={`transition-transform duration-300 ${activeDropdown === link.dropdownId ? "rotate-180" : ""}`}
+                          className={`transition-transform duration-300 ${
+                            activeDropdown === link.dropdownId ? "rotate-180" : ""
+                          }`}
                         />
                       </span>
                       <span className="absolute -bottom-2 left-0 w-0 h-[2px] transition-all duration-300 group-hover:w-full bg-white" />
@@ -136,61 +126,57 @@ export function Header() {
                     <AnimatePresence>
                       {activeDropdown === link.dropdownId && (
                         <m.div
-                          initial={{ opacity: 0, y: 10, scale: 0.95 }}
+                          initial={{ opacity: 0, y: 10, scale: 0.96 }}
                           animate={{ opacity: 1, y: 0, scale: 1 }}
-                          exit={{ opacity: 0, y: 10, scale: 0.95 }}
-                          transition={{ duration: 0.3, ease: [0.16, 1, 0.3, 1] }}
-                          className={`absolute top-full left-1/2 -translate-x-1/2 z-[70] ${isProducts ? "w-[700px]" : "w-[300px]"}`}
+                          exit={{ opacity: 0, y: 10, scale: 0.96 }}
+                          transition={{ duration: 0.25, ease: [0.16, 1, 0.3, 1] }}
+                          className="absolute top-full left-1/2 -translate-x-1/2 z-[70] w-[480px]"
                         >
-                          {/* Invisible bridge to prevent mouseLeave gap */}
-                          <div className="h-6 w-full" />
+                          <div className="h-4 w-full" />
 
-                          <div className="max-h-[70vh] overflow-y-auto custom-scrollbar pr-4 overscroll-contain"
-                            data-lenis-prevent
-                            onWheel={(e) => e.stopPropagation()}
-                          >
-                            <div className={`bg-[#0A192F] relative overflow-hidden border border-accent-blue/20 rounded-2xl p-8 shadow-2xl ${isProducts ? "grid grid-cols-2 gap-x-12 gap-y-10" : "flex flex-col gap-8"}`}>
-                              {/* Dot Pattern */}
-                              <div
-                                className="absolute inset-0 opacity-[0.05] pointer-events-none"
-                                style={{
-                                  backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(91,155,213,0.4) 1px, transparent 0)',
-                                  backgroundSize: '1.5rem 1.5rem'
-                                }}
-                              />
+                          <div className="bg-[#0A192F] relative overflow-hidden border border-accent-blue/20 rounded-2xl p-6 shadow-2xl">
+                            <div
+                              className="absolute inset-0 opacity-[0.05] pointer-events-none"
+                              style={{
+                                backgroundImage:
+                                  "radial-gradient(circle at 1px 1px, rgba(91,155,213,0.4) 1px, transparent 0)",
+                                backgroundSize: "1.5rem 1.5rem",
+                              }}
+                            />
 
-                              {/* ✅ Divisions mapped directly as grid children */}
-                              {link.divisions && link.divisions.length > 0 ? (
-                                link.divisions.map((div: any) => (
-                                  <div key={div._id} className="space-y-6 relative z-10">
-                                    <div className="flex items-center gap-3 pb-3 border-b border-white/10">
-                                      <div className="w-2 h-2 bg-accent-blue rounded-full" />
-                                      <h3 className="label-tech text-white !text-[12px]">{div.name}</h3>
-                                    </div>
-                                    <div className="flex flex-col gap-3">
-                                      {div.categories && div.categories.length > 0 ? (
-                                        div.categories.map((cat: any) => (
-                                          <Link
-                                            key={cat.slug}
-                                            href={`/products?category=${cat.slug}`}
-                                            className="group/item flex items-center justify-between text-sm py-2 px-3 rounded-lg transition-all hover:bg-white/5 hover:text-white text-white/70 hover:translate-x-1"
-                                            onClick={() => setActiveDropdown(null)}
-                                          >
-                                            <span className="font-medium">{cat.name}</span>
-                                            <ChevronRight size={12} className="opacity-0 group-hover/item:opacity-60 transition-opacity text-accent-blue" />
-                                          </Link>
-                                        ))
-                                      ) : (
-                                        <p className="text-white/50 text-sm">No categories available</p>
-                                      )}
-                                    </div>
-                                  </div>
-                                ))
-                              ) : (
-                                <div className="col-span-2 text-center py-8">
-                                  <p className="text-white/50 text-sm">Loading categories...</p>
+                            <div className="relative z-10 space-y-4">
+                              <div className="flex items-center justify-between pb-3 border-b border-white/10">
+                                <div className="flex items-center gap-2.5">
+                                  <div className="w-2 h-2 bg-accent-blue rounded-full" />
+                                  <h3 className="label-tech text-white !text-[11px]">
+                                    Marine &amp; Industrial Inventory
+                                  </h3>
                                 </div>
-                              )}
+                                <Link
+                                  href="/products"
+                                  onClick={() => setActiveDropdown(null)}
+                                  className="text-[10px] font-tech font-bold uppercase tracking-widest text-accent-blue hover:text-white transition-colors"
+                                >
+                                  View All →
+                                </Link>
+                              </div>
+
+                              <div className="grid grid-cols-2 gap-2">
+                                {link.categories?.map((cat) => (
+                                  <Link
+                                    key={cat.slug}
+                                    href={`/products?category=${cat.slug}`}
+                                    className="group/item flex items-center justify-between text-sm py-2.5 px-3 rounded-lg transition-all hover:bg-white/5 hover:text-white text-white/75"
+                                    onClick={() => setActiveDropdown(null)}
+                                  >
+                                    <span className="font-medium">{cat.name}</span>
+                                    <ChevronRight
+                                      size={12}
+                                      className="opacity-40 group-hover/item:opacity-100 group-hover/item:translate-x-0.5 transition-all text-accent-blue"
+                                    />
+                                  </Link>
+                                ))}
+                              </div>
                             </div>
                           </div>
                         </m.div>
@@ -203,7 +189,11 @@ export function Header() {
               return (
                 <Link key={link.label} href={link.href!} className={linkClasses}>
                   {link.label}
-                  <span className={`absolute -bottom-2 left-0 h-[2px] transition-all duration-300 ${isActive ? "w-full" : "w-0 group-hover:w-full"} bg-white`} />
+                  <span
+                    className={`absolute -bottom-2 left-0 h-[2px] transition-all duration-300 ${
+                      isActive ? "w-full" : "w-0 group-hover:w-full"
+                    } bg-white`}
+                  />
                 </Link>
               );
             })}
@@ -213,16 +203,19 @@ export function Header() {
           <div className="flex items-center gap-4">
             <Link
               href="/contact"
-              className="hidden md:flex px-6 py-2.5 text-[10px] font-black uppercase tracking-[0.2em] transition-all rounded-full shadow-xl bg-white text-[#1B3A5C] hover:bg-white/90"
+              className="hidden md:flex px-5 py-2 text-[10px] font-black uppercase tracking-[0.2em] transition-all rounded-full shadow-lg bg-white text-[#1B3A5C] hover:bg-white/90"
             >
               Quote
             </Link>
 
             <button
               type="button"
+              aria-label={isMenuOpen ? "Close menu" : "Open menu"}
               onClick={() => setIsMenuOpen(!isMenuOpen)}
               className={`lg:hidden p-2 transition-all rounded-full z-[110] relative ${
-                isMenuOpen ? "bg-[#1B3A5C] text-white" : "text-white hover:bg-white/10"
+                isMenuOpen
+                  ? "bg-[#1B3A5C] text-white"
+                  : "text-white hover:bg-white/10"
               }`}
             >
               {isMenuOpen ? <X size={20} /> : <Menu size={20} />}
@@ -251,87 +244,94 @@ export function Header() {
               className="fixed top-0 right-0 bottom-0 z-[90] w-[85%] max-w-sm bg-background border-l border-primary/20 shadow-2xl lg:hidden flex flex-col h-[100dvh] overflow-hidden"
               data-lenis-prevent
             >
-              <div className="absolute inset-0 bg-[radial-gradient(circle_at_1px_1px,rgba(30,95,166,0.08)_1px,transparent_0)] bg-[size:30px_30px] opacity-40 pointer-events-none" />
-
-              <div className="shrink-0 p-8 pt-12 border-b border-primary/10 flex items-center justify-between bg-background/80 backdrop-blur-md relative">
-                <div className="absolute top-4 left-4 w-2 h-2 border-t border-l border-primary/40" />
-                <div className="absolute top-4 right-4 w-2 h-2 border-t border-r border-primary/40" />
-                <div className="absolute bottom-4 left-4 w-2 h-2 border-b border-l border-primary/40" />
-                <div className="absolute bottom-4 right-4 w-2 h-2 border-b border-r border-primary/40" />
-                <h2 className="font-sans text-xl font-black tracking-tight uppercase text-foreground relative z-10">
+              <div className="shrink-0 p-6 pt-8 border-b border-primary/10 flex items-center justify-between bg-background/80 backdrop-blur-md relative">
+                <h2 className="font-sans text-xl font-black tracking-tight uppercase text-foreground">
                   DELTA <span className="text-primary italic">Impex</span>
                 </h2>
-                <button onClick={() => setIsMenuOpen(false)} className="p-2 hover:bg-primary/10 rounded-full transition-colors relative z-10">
+                <button
+                  onClick={() => setIsMenuOpen(false)}
+                  aria-label="Close navigation"
+                  className="p-2 hover:bg-primary/10 rounded-full transition-colors"
+                >
                   <X size={20} />
                 </button>
               </div>
 
-              <div className="px-8 py-2 border-b border-primary/5 bg-primary/5 flex justify-between items-center font-mono">
-                <span className="text-[7px] text-primary/60 tracking-[0.2em] uppercase">Status: Operating</span>
-                <span className="text-[7px] text-primary/60 tracking-[0.2em] uppercase">Log: AX-774</span>
-              </div>
-
-              <div className="flex-1 overflow-y-auto px-8 py-10 space-y-12 custom-scrollbar relative z-10 overscroll-contain" data-lenis-prevent>
-                <div className="space-y-6">
+              <div
+                className="flex-1 overflow-y-auto px-6 py-6 space-y-5 custom-scrollbar relative z-10 overscroll-contain"
+                data-lenis-prevent
+              >
+                <div className="space-y-3">
                   {navLinks.map((link, i) => {
                     const isDropdown = !!link.dropdownId;
                     const isExpanded = expandedMobileId === link.label;
 
                     return (
-                      <div key={link.label} className="space-y-4">
-                        <div className="relative">
+                      <div key={link.label} className="space-y-2">
+                        {isDropdown ? (
                           <button
-                            onClick={() => isDropdown ? setExpandedMobileId(isExpanded ? null : link.label) : setIsMenuOpen(false)}
+                            onClick={() =>
+                              setExpandedMobileId(isExpanded ? null : link.label)
+                            }
                             className="w-full flex items-center justify-between group py-2"
                           >
-                            <div className="space-y-1 text-left">
-                              <p className="font-mono text-[8px] text-primary/60 tracking-widest">0{i + 1}</p>
-                              {isDropdown ? (
-                                <h2 className="text-xl font-black uppercase tracking-tight text-foreground group-hover:text-primary transition-colors">{link.label}</h2>
-                              ) : (
-                                <Link href={link.href!} onClick={() => setIsMenuOpen(false)}>
-                                  <h2 className="text-xl font-black uppercase tracking-tight text-foreground group-hover:text-primary transition-colors">{link.label}</h2>
-                                </Link>
-                              )}
+                            <div className="space-y-0.5 text-left">
+                              <p className="font-mono text-[8px] text-primary/60 tracking-widest">
+                                0{i + 1}
+                              </p>
+                              <h2 className="text-lg font-black uppercase tracking-tight text-foreground group-hover:text-primary transition-colors">
+                                {link.label}
+                              </h2>
                             </div>
-                            {isDropdown && (
-                              <ChevronDown
-                                size={20}
-                                className={`text-muted-foreground transition-transform duration-500 ${isExpanded ? "rotate-180 text-primary" : ""}`}
-                              />
-                            )}
+                            <ChevronDown
+                              size={18}
+                              className={`text-muted-foreground transition-transform duration-300 ${
+                                isExpanded ? "rotate-180 text-primary" : ""
+                              }`}
+                            />
                           </button>
-                        </div>
+                        ) : (
+                          <Link
+                            href={link.href!}
+                            onClick={() => setIsMenuOpen(false)}
+                            className="block py-2 group"
+                          >
+                            <p className="font-mono text-[8px] text-primary/60 tracking-widest">
+                              0{i + 1}
+                            </p>
+                            <h2 className="text-lg font-black uppercase tracking-tight text-foreground group-hover:text-primary transition-colors">
+                              {link.label}
+                            </h2>
+                          </Link>
+                        )}
 
                         <AnimatePresence>
-                          {isExpanded && link.divisions && (
+                          {isExpanded && link.categories && (
                             <m.div
-                                initial={{ height: 0, opacity: 0 }}
-                                animate={{ height: "auto", opacity: 1 }}
-                                exit={{ height: 0, opacity: 0 }}
-                                className="overflow-hidden"
-                              >
-                              <div className="max-h-[350px] overflow-y-auto custom-scrollbar pr-2 mb-4 overscroll-contain" data-lenis-prevent>
-                                <div className="pl-4 space-y-8 pt-4 pb-4 border-l border-primary/20 ml-1">
-                                  {link.divisions.map((div: any) => (
-                                    <div key={div._id} className="space-y-4">
-                                      <h3 className="font-mono text-[9px] font-bold text-accent tracking-[0.2em] uppercase">{div.name}</h3>
-                                      <div className="flex flex-col gap-4 pl-2">
-                                        {div.categories.map((cat: any) => (
-                                          <Link
-                                            key={cat.slug}
-                                            href={`/products?category=${cat.slug}`}
-                                            className="text-base font-black uppercase tracking-widest text-muted-foreground hover:text-primary transition-colors flex items-center gap-3"
-                                            onClick={() => setIsMenuOpen(false)}
-                                          >
-                                            <span className="w-1.5 h-1.5 bg-accent/30 rounded-full" />
-                                            {cat.name}
-                                          </Link>
-                                        ))}
-                                      </div>
-                                    </div>
-                                  ))}
-                                </div>
+                              initial={{ height: 0, opacity: 0 }}
+                              animate={{ height: "auto", opacity: 1 }}
+                              exit={{ height: 0, opacity: 0 }}
+                              className="overflow-hidden"
+                            >
+                              <div className="pl-4 space-y-2.5 py-2 border-l border-primary/20 ml-1">
+                                <Link
+                                  href="/products"
+                                  className="text-xs font-bold uppercase tracking-widest text-primary flex items-center gap-2"
+                                  onClick={() => setIsMenuOpen(false)}
+                                >
+                                  All Marine &amp; Industrial Parts
+                                </Link>
+                                {link.categories.map((cat) => (
+                                  <Link
+                                    key={cat.slug}
+                                    href={`/products?category=${cat.slug}`}
+                                    className="text-sm font-bold uppercase tracking-wider text-muted-foreground hover:text-primary transition-colors flex items-center gap-2.5 py-1"
+                                    onClick={() => setIsMenuOpen(false)}
+                                  >
+                                    <span className="w-1.5 h-1.5 bg-accent/40 rounded-full" />
+                                    {cat.name}
+                                  </Link>
+                                ))}
                               </div>
                             </m.div>
                           )}
@@ -341,30 +341,44 @@ export function Header() {
                   })}
                 </div>
 
-                <div className="pt-10 border-t border-primary/10 mt-auto relative">
-                  <h3 className="font-mono text-[8px] font-black uppercase tracking-[0.3em] text-primary/60 mb-8">Technical Ops</h3>
-                  <div className="space-y-4">
-                    <a href="tel:+918866114549" className="flex items-center gap-4 group bg-primary/5 p-4 border border-primary/10 hover:border-primary/40 transition-all relative">
-                      <div className="absolute top-0 right-0 w-1 h-1 bg-primary/40" />
-                      <div className="w-10 h-10 bg-background border border-primary/20 flex items-center justify-center rounded-sm">
-                        <Phone size={16} className="text-primary" />
-                      </div>
-                      <div className="flex flex-col">
-                        <span className="text-[7px] font-mono text-primary/60 uppercase">Primary Comms</span>
-                        <span className="text-[11px] font-mono font-black text-foreground group-hover:text-primary transition-colors">+91 88661 14549</span>
-                      </div>
-                    </a>
-                  </div>
+                <div className="pt-6 border-t border-primary/10 mt-auto">
+                  <h3 className="font-mono text-[8px] font-black uppercase tracking-[0.3em] text-primary/60 mb-3">
+                    Direct Support
+                  </h3>
+                  <a
+                    href={SITE_INFO.phoneIndiaHref}
+                    className="flex items-center gap-3 group bg-primary/5 p-3.5 border border-primary/10 hover:border-primary/40 transition-all"
+                  >
+                    <div className="w-9 h-9 bg-background border border-primary/20 flex items-center justify-center rounded-sm">
+                      <Phone size={15} className="text-primary" />
+                    </div>
+                    <div className="flex flex-col">
+                      <span className="text-[7px] font-mono text-primary/60 uppercase">
+                        India Sales Desk
+                      </span>
+                      <span className="text-xs font-mono font-black text-foreground">
+                        {SITE_INFO.phoneIndia}
+                      </span>
+                    </div>
+                  </a>
                 </div>
               </div>
 
-              <div className="shrink-0 p-8 border-t border-primary/10 bg-background/80 backdrop-blur-md">
+              <div className="shrink-0 p-5 border-t border-primary/10 bg-background/80 backdrop-blur-md">
                 <div className="flex items-center gap-6 justify-center">
-                  <Link href="/contact" className="p-2 text-muted-foreground hover:text-primary transition-colors">
-                    <Mail size={20} />
+                  <Link
+                    href="/contact"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="p-2 text-muted-foreground hover:text-primary transition-colors"
+                  >
+                    <Mail size={18} />
                   </Link>
-                  <Link href="/about" className="p-2 text-muted-foreground hover:text-primary transition-colors">
-                    <ArrowRight size={20} />
+                  <Link
+                    href="/about"
+                    onClick={() => setIsMenuOpen(false)}
+                    className="p-2 text-muted-foreground hover:text-primary transition-colors"
+                  >
+                    <ArrowRight size={18} />
                   </Link>
                 </div>
               </div>

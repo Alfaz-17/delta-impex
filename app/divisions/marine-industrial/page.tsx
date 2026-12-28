@@ -2,33 +2,35 @@ import { Header } from "@/components/header";
 import { FooterSection } from "@/components/sections/footer-section";
 import { ProductCatalog } from "@/components/product-catalog";
 import Image from "next/image";
-import { Ship, Anchor, Gauge, Cog, Filter, Zap, Compass, ChevronRight, Loader2 } from "lucide-react";
+import { Ship, Anchor, Gauge, Cog, Filter, Compass, ChevronRight, Loader2 } from "lucide-react";
 import React, { Suspense } from "react";
 import Link from "next/link";
-import { MarineDivisionHero } from "./marine-hero"; // We'll extract the client-side logic
+import { MarineDivisionHero } from "./marine-hero";
 import { FadeInOnScroll } from "@/components/fade-in-on-scroll";
 import connectToDatabase from "@/lib/mongodb";
 import Product from "@/lib/models/Product";
 import Division from "@/lib/models/Division";
 import { STATIC_CATEGORIES } from "@/lib/categories";
+import { client } from "@/sanity/lib/client";
 
 export const revalidate = 3600;
 
 const categories = [
   { icon: Ship, name: "Main & Auxiliary Engine Spares" },
   { icon: Cog, name: "Turbochargers, Pumps & Compressors" },
-  { icon: Filter, name: "Purifiers & Separators" },
-  { icon: Gauge, name: "FW Generators & Heat Exchangers" },
-  { icon: Compass, name: "Navigation & Electronics" },
-  { icon: Anchor, name: "Deck Machinery & Engine Room" },
+  { icon: Filter, name: "Purifiers & Centrifugal Separators" },
+  { icon: Gauge, name: "Heat Exchangers & Plate Coolers" },
+  { icon: Compass, name: "Navigation & Electrical Systems" },
+  { icon: Anchor, name: "Deck Machinery & Engine Room Spares" },
 ];
 
 async function getDivisionData() {
   await connectToDatabase();
-  const [division, productsRaw, divisionsRaw] = await Promise.all([
+  const [division, productsRaw, divisionsRaw, sanityData] = await Promise.all([
     Division.findOne({ slug: "marine-industrial" }).lean(),
     Product.find({}).populate("division", "name slug").lean(),
-    Division.find({}).lean()
+    Division.find({ slug: { $nin: ["ro-solutions", "ro-water-treatment"] } }).lean(),
+    client.fetch(`{ "footer": *[_type == "footer"][0] }`),
   ]);
 
   const products = productsRaw.map((p: any) => {
@@ -36,25 +38,29 @@ async function getDivisionData() {
     return {
       ...p,
       _id: p._id.toString(),
-      division: p.division ? { 
-        _id: p.division._id.toString(), 
-        name: p.division.name, 
-        slug: p.division.slug 
-      } : null,
-      category: cat ? { name: cat.name, slug: cat.slug } : { name: p.category, slug: p.category },
+      division: p.division
+        ? {
+            _id: p.division._id.toString(),
+            name: p.division.name,
+            slug: p.division.slug,
+          }
+        : null,
+      category: cat
+        ? { name: cat.name, slug: cat.slug }
+        : { name: p.category, slug: p.category },
     };
   });
 
   const divisions = divisionsRaw.map((d: any) => ({
     ...d,
-    _id: d._id.toString()
+    _id: d._id.toString(),
   }));
 
-  return { division, products, divisions };
+  return { division, products, divisions, footer: sanityData?.footer };
 }
 
 export default async function MarinePartsPage() {
-  const { division, products, divisions } = await getDivisionData();
+  const { products, divisions, footer } = await getDivisionData();
 
   return (
     <main className="min-h-screen bg-background">
@@ -63,35 +69,47 @@ export default async function MarinePartsPage() {
       <MarineDivisionHero />
 
       {/* Product Catalog */}
-      <Suspense fallback={<div className="h-96 flex items-center justify-center bg-background text-primary/20"><Loader2 className="animate-spin" /></div>}>
-        <ProductCatalog 
-          divisionSlug="marine-industrial" 
-          divisionName="Marine & Industrial" 
+      <Suspense
+        fallback={
+          <div className="h-64 flex items-center justify-center bg-background text-primary/30">
+            <Loader2 className="animate-spin" />
+          </div>
+        }
+      >
+        <ProductCatalog
+          divisionSlug="marine-industrial"
+          divisionName="Marine & Industrial"
           initialProducts={products}
           initialDivisions={divisions}
+          hideHeader={true}
         />
       </Suspense>
 
-      {/* Section 1: Introduction & Capabilities */}
-      <section className="section-container pt-16 md:pt-24 border-t border-border/50">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-24 items-start">
+      {/* Capabilities */}
+      <section className="section-container py-12 md:py-16 border-t border-border/60">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
           <div className="lg:col-span-7">
             <FadeInOnScroll>
-              <div className="mb-12">
-                <p className="label-tech text-primary mb-4">Precision Components</p>
-                <h2 className="heading-display text-foreground mb-8">Ship Spare Parts <br/>& Machinery.</h2>
-                <p className="body-text !leading-relaxed text-muted-foreground mb-8 text-xl">
-                  We supply a comprehensive range of high-performance ship spare parts for main engines, 
-                  auxiliary machinery, and navigation systems, ensuring operational continuity for global maritime fleets.
+              <div>
+                <p className="label-tech text-accent mb-3">
+                  Precision Components
                 </p>
-                
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-8 gap-y-6">
+                <h2 className="heading-section text-foreground mb-4 uppercase tracking-tight">
+                  Ship Spare Parts &amp; Machinery.
+                </h2>
+                <p className="text-sm md:text-base leading-relaxed text-muted-foreground mb-6">
+                  We supply a comprehensive range of inspected marine engine
+                  spares, auxiliary diesel machinery, and generator components
+                  supporting global shipowners and fleet managers.
+                </p>
+
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   {categories.map((cat, idx) => (
-                    <div key={idx} className="flex items-center gap-4 group">
-                      <div className="h-10 w-10 flex items-center justify-center rounded-xl bg-accent-blue/10 text-accent-blue group-hover:bg-accent-blue group-hover:text-white transition-all duration-300">
-                        <cat.icon size={18} />
+                    <div key={idx} className="flex items-center gap-3.5 group">
+                      <div className="h-9 w-9 shrink-0 flex items-center justify-center rounded-lg bg-accent-blue/10 text-accent group-hover:bg-primary group-hover:text-white transition-all duration-300">
+                        <cat.icon size={17} />
                       </div>
-                      <span className="font-tech text-[11px] uppercase tracking-widest text-muted-foreground font-bold group-hover:text-foreground transition-colors">
+                      <span className="font-tech text-[10px] uppercase tracking-wider text-slate-600 font-bold group-hover:text-primary transition-colors">
                         {cat.name}
                       </span>
                     </div>
@@ -101,20 +119,39 @@ export default async function MarinePartsPage() {
             </FadeInOnScroll>
           </div>
 
-          <div className="lg:col-span-5 space-y-12 relative overflow-hidden bg-dark-card p-8 md:p-12 rounded-[2.5rem] border border-white/[0.06] shadow-lg">
-            <div className="absolute inset-0 opacity-[0.07]" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, rgba(91,155,213,0.5) 1px, transparent 0)', backgroundSize: '2rem 2rem' }} />
-            <div className="absolute -bottom-16 -right-16 h-48 w-48 rounded-full bg-accent-glow/15 blur-[70px]" />
+          <div className="lg:col-span-5 relative overflow-hidden bg-primary p-7 md:p-8 border border-white/10 shadow-lg text-white">
+            <div
+              className="absolute inset-0 opacity-[0.06]"
+              style={{
+                backgroundImage:
+                  "radial-gradient(circle at 1px 1px, rgba(91,155,213,0.5) 1px, transparent 0)",
+                backgroundSize: "2rem 2rem",
+              }}
+            />
             <FadeInOnScroll delay={0.1}>
               <div className="relative z-10 space-y-4">
-                <p className="font-tech text-[10px] uppercase tracking-widest text-accent-blue font-bold">Industrial & Power</p>
-                <h3 className="heading-sub text-white">Heavy Machinery Solutions.</h3>
-                <p className="text-sm leading-relaxed text-slate-400">
-                  Beyond the sea, we support land-based industries with high-capacity industrial engines (Cummins, Caterpillar, Perkins), generator sets, and specialized power plant equipment.
+                <p className="font-tech text-[10px] uppercase tracking-widest text-accent-blue font-bold">
+                  Industrial &amp; Power
                 </p>
-                <ul className="space-y-3 pt-4">
-                  {["Industrial Generator Sets (Gensets)", "Complete Power Plant Support", "Technical Machinery Solutions"].map((item, i) => (
-                    <li key={i} className="flex items-center gap-3 text-xs font-medium text-slate-300/80">
-                      <div className="h-1.5 w-1.5 rounded-full bg-accent-blue" />
+                <h3 className="heading-sub text-white uppercase tracking-tight">
+                  Heavy Machinery Solutions.
+                </h3>
+                <p className="text-sm leading-relaxed text-slate-300">
+                  Beyond marine vessels, we support land-based power plants and
+                  industrial facilities with Caterpillar, Cummins, Perkins, and
+                  Daihatsu diesel engines and generator sets.
+                </p>
+                <ul className="space-y-2.5 pt-2">
+                  {[
+                    "Marine & Industrial Generator Sets",
+                    "Overhauling & NDT Condition Checks",
+                    "Rapid Dispatch to 150+ Ports",
+                  ].map((item, i) => (
+                    <li
+                      key={i}
+                      className="flex items-center gap-3 text-xs font-medium text-slate-200"
+                    >
+                      <div className="h-1.5 w-1.5 rounded-full bg-accent-blue shrink-0" />
                       {item}
                     </li>
                   ))}
@@ -126,57 +163,66 @@ export default async function MarinePartsPage() {
       </section>
 
       {/* Secondary Image/Content Block */}
-      <section className="section-container py-24 md:py-32">
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-24 items-center">
-            <FadeInOnScroll direction="right">
-              <div className="relative aspect-[4/3] rounded-[2.5rem] md:rounded-[3rem] overflow-hidden border border-border/10">
-                <Image
-                  src="/images/mood/hero-marine-detail.png"
-                  alt="Quality inspection"
-                  fill
-                  className="object-cover"
-                  sizes="(max-width: 768px) 100vw, 50vw"
-                />
-              </div>
-            </FadeInOnScroll>
+      <section className="section-container py-12 md:py-16 border-t border-border/50">
+        <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 lg:gap-12 items-center">
+          <FadeInOnScroll direction="right">
+            <div className="relative aspect-[4/3] overflow-hidden border border-border">
+              <Image
+                src="/images/mood/hero-marine-detail.png"
+                alt="Marine vessel propulsion and underwater inspection"
+                fill
+                className="object-cover"
+                sizes="(max-width: 768px) 100vw, 50vw"
+              />
+            </div>
+          </FadeInOnScroll>
 
-            <FadeInOnScroll>
-              <div className="space-y-8">
-                <p className="label-tech text-primary">Availability Standards</p>
-                <h2 className="heading-section">New, Used, or Reconditioned.</h2>
-                <p className="body-text !leading-relaxed">
-                  We understand maintenance budgets. Our inventory is curated to offer flexible sourcing 
-                  options without compromising on safety or performance standards. Every part is 
-                  rigorously inspected before global dispatch.
-                </p>
-                <div className="flex flex-wrap gap-4 pt-4">
-                    {["GENUINE", "OEM", "RECONDITIONED"].map((tag, i) => (
-                        <span key={i} className="px-5 py-2.5 rounded-full border border-accent-blue/20 bg-accent-blue/10 text-[10px] font-tech font-bold uppercase tracking-widest text-accent-blue">
-                            {tag}
-                        </span>
-                    ))}
-                </div>
+          <FadeInOnScroll>
+            <div className="space-y-5">
+              <p className="label-tech text-accent">Availability Standards</p>
+              <h2 className="heading-section uppercase tracking-tight text-primary">
+                New, Used, or Reconditioned.
+              </h2>
+              <p className="text-sm md:text-base text-slate-600 leading-relaxed">
+                Our sourcing near the Alang Ship Recycling Yard allows us to
+                deliver cost-effective OEM surplus, workshop-reconditioned, and
+                verified reusable machinery without compromising safety or
+                technical performance.
+              </p>
+              <div className="flex flex-wrap gap-3 pt-1">
+                {["NEW OEM SURPLUS", "RECONDITIONED", "NDT VERIFIED"].map(
+                  (tag) => (
+                    <span
+                      key={tag}
+                      className="px-4 py-2 border border-accent-blue/25 bg-accent-blue/10 text-[10px] font-tech font-bold uppercase tracking-widest text-primary"
+                    >
+                      {tag}
+                    </span>
+                  )
+                )}
               </div>
-            </FadeInOnScroll>
+            </div>
+          </FadeInOnScroll>
         </div>
       </section>
 
       {/* Call to Action */}
-      <section className="bg-foreground text-background py-24 md:py-32 overflow-hidden relative">
-        <div className="absolute inset-0 bg-primary/5 pattern-grid-white opacity-5" />
+      <section className="bg-primary text-white py-12 md:py-16 overflow-hidden relative">
         <div className="section-container relative z-10 flex flex-col items-center text-center">
           <FadeInOnScroll>
-            <h2 className="heading-display !text-background mb-8">
-              Need a specific part? <br />
-              <span className="text-primary italic">Our team is ready.</span>
+            <h2 className="heading-section text-white mb-4 uppercase tracking-tight">
+              Need a specific part?{" "}
+              <span className="text-accent-blue italic font-medium">
+                Our team is ready.
+              </span>
             </h2>
-            <p className="body-text !text-background/60 max-w-2xl mx-auto mb-12">
-              Our global sourcing network specializes in locating critical components for 
-              out-of-production machinery and urgent maintenance requirements.
+            <p className="text-sm md:text-base text-white/75 max-w-xl mx-auto mb-7">
+              Share your engine serial number or part specification for urgent
+              sourcing and worldwide dispatch.
             </p>
-            <Link 
-              href="/contact" 
-              className="inline-flex items-center gap-6 px-10 py-5 rounded-full bg-primary text-white font-tech text-xs uppercase tracking-[0.3em] font-bold hover:scale-105 transition-all duration-500 shadow-2xl"
+            <Link
+              href="/contact"
+              className="inline-flex items-center gap-3 px-8 py-4 bg-white text-primary font-tech text-xs uppercase tracking-[0.25em] font-bold hover:bg-accent-blue hover:text-white transition-all duration-300 shadow-xl"
             >
               Request a Technical Quote <ChevronRight size={16} />
             </Link>
@@ -184,7 +230,7 @@ export default async function MarinePartsPage() {
         </div>
       </section>
 
-      <FooterSection />
+      <FooterSection data={footer} />
     </main>
   );
 }

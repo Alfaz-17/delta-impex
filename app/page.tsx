@@ -1,24 +1,26 @@
-import { Metadata } from 'next'
-import HomeContent from './home-content'
-import { SITE_INFO } from '@/lib/site'
-import { client } from '@/sanity/lib/client'
-import connectToDatabase from '@/lib/mongodb'
-import Product from '@/lib/models/Product'
-import Division from '@/lib/models/Division'
-import { STATIC_CATEGORIES } from '@/lib/categories'
+import { Metadata } from "next";
+import HomeContent from "./home-content";
+import { SITE_INFO } from "@/lib/site";
+import { client } from "@/sanity/lib/client";
+import connectToDatabase from "@/lib/mongodb";
+import Product from "@/lib/models/Product";
+import Division from "@/lib/models/Division";
+import { STATIC_CATEGORIES } from "@/lib/categories";
 
 export const metadata: Metadata = {
-  title: 'Delta Impex | Marine Engine Spares & RO Water Treatment Plants',
-  description: 'Delta Impex is a global leader in supplying high-quality marine engine spare parts, industrial machinery, and advanced RO water treatment solutions.',
+  title: "Delta Impex | Marine Engine Spares, Generator Sets & Ship Machinery",
+  description:
+    "Delta Impex is a leading stockist and exporter of new, reconditioned, and used marine propulsion engines, diesel generator sets, crankshafts, turbochargers, and ship spare parts from Bhavnagar & Alang, India.",
   alternates: {
     canonical: SITE_INFO.domain,
   },
   openGraph: {
-    title: 'Delta Impex | Marine Spares & RO Water Systems',
-    description: 'Global provider of high-quality marine engine spare parts and advanced RO water treatment solutions.',
+    title: "Delta Impex | Marine Engines, Generator Sets & Ship Spare Parts",
+    description:
+      "Global supplier of tested marine engine spare parts, diesel generator sets, and industrial machinery from Bhavnagar & Alang, Gujarat, India.",
     url: SITE_INFO.domain,
-  }
-}
+  },
+};
 
 export const revalidate = 3600;
 
@@ -34,48 +36,54 @@ async function getHomePageData() {
       }
     },
     "footer": *[_type == "footer"][0]
-  }`
-  return await client.fetch(query)
+  }`;
+  return await client.fetch(query);
 }
 
 export default async function Home() {
   await connectToDatabase();
-  const data = await getHomePageData()
+  const data = await getHomePageData();
 
-  // Fetch featured products for both divisions on the server
-  const getFeaturedForDivision = async (slug: string) => {
-    const division = await Division.findOne({ slug });
-    if (!division) return [];
-    
-    const productsRaw = await Product.find({ 
+  const division = await Division.findOne({ slug: "marine-industrial" });
+  let marineProducts: any[] = [];
+
+  if (division) {
+    let productsRaw = await Product.find({
       division: division._id,
-      isFeatured: true 
+      isFeatured: true,
     })
-    .limit(12)
-    .lean();
+      .limit(12)
+      .lean();
 
-    return productsRaw.map((p: any) => {
+    if (!productsRaw.length) {
+      productsRaw = await Product.find({ division: division._id })
+        .sort({ createdAt: -1 })
+        .limit(12)
+        .lean();
+    }
+
+    marineProducts = productsRaw.map((p: any) => {
       const cat = STATIC_CATEGORIES.find((c) => c.slug === p.category);
       return {
         ...p,
         _id: p._id.toString(),
-        division: { _id: p.division.toString(), name: division.name, slug: division.slug },
-        category: cat ? { name: cat.name, slug: cat.slug } : { name: p.category, slug: p.category },
+        division: {
+          _id: p.division.toString(),
+          name: division.name,
+          slug: division.slug,
+        },
+        category: cat
+          ? { name: cat.name, slug: cat.slug }
+          : { name: p.category, slug: p.category },
       };
     });
-  };
+  }
 
-  const [marineProducts, roProducts] = await Promise.all([
-    getFeaturedForDivision("marine-industrial"),
-    getFeaturedForDivision("ro-solutions")
-  ]);
-  
   return (
-    <HomeContent 
-      initialData={data.home} 
-      footerData={data.footer}
+    <HomeContent
+      initialData={data?.home}
+      footerData={data?.footer}
       marineProducts={marineProducts}
-      roProducts={roProducts}
     />
-  )
+  );
 }

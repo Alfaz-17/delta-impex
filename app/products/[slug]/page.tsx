@@ -47,10 +47,23 @@ export async function generateMetadata(
     ? `${product.description.substring(0, 150)}... Buy ${product.name} at Delta Impex. High-quality marine and industrial equipment. Request a quote today.`
     : `High-quality ${product.name} specialized for marine and industrial applications. Global sourcing and delivery available at Delta Impex. Inquire now!`;
 
+  const imageUrl = product.imageUrl || "/images/hero-warehouse.png";
+  const resolvedOgImage = imageUrl.startsWith("http")
+    ? imageUrl
+    : `${SITE_INFO.domain}${imageUrl}`;
+
   return {
     title,
     description,
-    keywords: [product.name, category, "marine spares", "industrial machinery", "Delta Impex", "ship equipment"],
+    keywords: [
+      product.name,
+      category,
+      "marine engine spares",
+      "ship spare parts",
+      "diesel generator sets",
+      "Delta Impex Bhavnagar",
+      "Alang marine machinery",
+    ],
     alternates: {
       canonical: `https://deltaimpex.co/products/${slug}`,
     },
@@ -58,14 +71,14 @@ export async function generateMetadata(
       title,
       description,
       url: `https://deltaimpex.co/products/${slug}`,
-      images: [product.imageUrl || '/og-image.png', ...previousImages],
+      images: [resolvedOgImage, ...previousImages],
       type: 'article',
     },
     twitter: {
       card: 'summary_large_image',
       title,
       description,
-      images: [product.imageUrl || '/og-image.png'],
+      images: [resolvedOgImage],
     }
   }
 };
@@ -106,6 +119,12 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     };
   });
 
+  const resolvedProductImage = product.imageUrl
+    ? product.imageUrl.startsWith("http")
+      ? product.imageUrl
+      : `${SITE_INFO.domain}${product.imageUrl}`
+    : `${SITE_INFO.domain}/images/hero-warehouse.png`;
+
   return (
     <div className="min-h-screen bg-background flex flex-col">
        <Header />
@@ -113,7 +132,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
          product={{
            title: product.name,
            description: product.description || "",
-           image: `${SITE_INFO.domain}${product.imageUrl || "/og-image.png"}`,
+           image: resolvedProductImage,
            category: product.category?.name,
            condition: product.condition,
            sku: product._id.toString(),
@@ -130,9 +149,9 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           ]}
         />
        
-       <main className="flex-1 pt-32 pb-24">
+       <main className="flex-1 pt-24 pb-12">
           {/* Breadcrumb Navigation */}
-          <div className="section-container mb-12">
+          <div className="section-container mb-8">
             <Link 
               href={`/products?divisionSlug=${product.division?.slug || 'marine-industrial'}`} 
               className="inline-flex items-center gap-3 group"
@@ -259,14 +278,14 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
           {/* Technical FAQ Section */}
           <ProductFAQ productName={product.name} />
 
-          {/* Related Products Section (Dark Contrast) */}
+          {/* Related Products Section */}
           {relatedProducts.length > 0 && (
-            <section className="mt-32 pt-24 border-t border-slate-100">
+            <section className="mt-14 pt-12 border-t border-slate-100">
                <div className="section-container">
-                  <div className="flex items-center justify-between mb-16">
+                  <div className="flex items-center justify-between mb-8">
                     <div className="max-w-xl">
-                      <p className="label-tech text-accent mb-4">You May Also Require</p>
-                      <h2 className="heading-display text-primary uppercase tracking-tighter">Related <span className="text-accent italic font-medium">Spares.</span></h2>
+                      <p className="label-tech text-accent mb-2">You May Also Require</p>
+                      <h2 className="heading-section text-primary uppercase tracking-tight">Related <span className="text-accent italic font-medium">Spares.</span></h2>
                     </div>
                     <Link href="/products" className="hidden md:flex items-center gap-3 font-tech text-[10px] font-bold uppercase tracking-widest text-primary/40 hover:text-primary transition-colors">
                       View Full Catalog <ArrowRight size={14} />

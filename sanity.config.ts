@@ -6,7 +6,7 @@ import { schema } from './sanity/schema'
 
 export default defineConfig({
   basePath: '/studio',
-  projectId,
+  projectId: projectId || 'placeholder',
   dataset,
   schema,
   plugins: [

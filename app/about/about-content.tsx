@@ -1,29 +1,40 @@
 "use client";
 
-import { motion } from 'framer-motion';
-import { Shield, Award, Users, Globe, Clock, CheckCircle2, Waves, Factory, Zap, Droplets } from 'lucide-react';
-import Image from 'next/image';
+import { motion } from "framer-motion";
+import { Shield, Award, Users, Globe, Clock, CheckCircle2, Waves, Factory, Zap, Wrench } from "lucide-react";
+import Image from "next/image";
 import { Header } from "@/components/header";
 import { FooterSection } from "@/components/sections/footer-section";
+import { SITE_INFO } from "@/lib/site";
 
-export default function AboutContent({ initialData, footerData }: { initialData?: any, footerData?: any }) {
+export default function AboutContent({
+  initialData,
+  footerData,
+}: {
+  initialData?: any;
+  footerData?: any;
+}) {
   const values = initialData?.values || [
     {
       title: "Tested & Verified",
-      description: "Every spare part is thoroughly checked to ensure it works perfectly before we ship it to you.",
+      description:
+        "Every spare part undergoes systematic cleaning, N.D. testing, and dimensional inspection before dispatch.",
     },
     {
       title: "Worldwide Shipping",
-      description: "We deliver products quickly to ports and factories all over the world.",
+      description:
+        "Fast container and air-freight delivery to 150+ major maritime ports and industrial plants globally.",
     },
     {
       title: "Expert Knowledge",
-      description: "Our team has years of experience with marine engines, machinery, and water treatment systems.",
+      description:
+        "Backed by 20+ years of domain expertise in marine propulsion engines, diesel generator sets, and heavy machinery.",
     },
     {
-      title: "Fast Delivery",
-      description: "We focus on quick turnarounds so your ship or factory can keep running without delays.",
-    }
+      title: "Ready Stock Advantage",
+      description:
+        "Strategic proximity to Alang Ship Recycling Yard ensures genuine OEM spares and urgent breakdown support.",
+    },
   ];
 
   const getIcon = (title: string) => {
@@ -36,98 +47,111 @@ export default function AboutContent({ initialData, footerData }: { initialData?
   return (
     <main className="min-h-screen bg-background text-foreground">
       <Header />
-      
+
       <div className="font-sans">
         {/* Hero Section */}
-        <section className="relative min-h-[60dvh] pt-28 sm:pt-32 md:pt-36 flex items-center justify-center overflow-hidden bg-[#020617]">
+        <section className="relative min-h-[380px] md:min-h-[440px] pt-28 pb-16 flex items-center justify-center overflow-hidden bg-[#020617]">
           <div className="absolute inset-0 z-0">
-            <Image 
-              src={initialData?.heroImageUrl || "/about-hero.png"} 
-              alt="About Delta Impex" 
+            <Image
+              src={initialData?.heroImageUrl || "/about-hero.png"}
+              alt="About Delta Impex Marine & Industrial Supply"
               fill
               priority
-              className="object-cover opacity-40 contrast-125"
+              className="object-cover opacity-45 contrast-115"
             />
-            <div className="absolute inset-0 bg-gradient-to-b from-[#020617]/90 via-[#020617]/80 to-[#020617]" />
+            <div className="absolute inset-0 bg-gradient-to-b from-[#020617]/85 via-[#020617]/75 to-[#020617]" />
           </div>
 
-          <div className="relative z-10 text-center px-4 sm:px-6">
+          <div className="relative z-10 text-center px-4 sm:px-6 max-w-3xl mx-auto">
             <motion.div
-              className="max-w-4xl"
-              initial={{ opacity: 0, y: 50 }}
+              initial={{ opacity: 0, y: 24 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.8 }}
+              transition={{ duration: 0.7 }}
             >
-              <span className="label-tech mb-4 block text-accent">{initialData?.heroLabel || "Proven Excellence"}</span>
-              <h1 className="heading-display text-white mb-6 uppercase">
+              <span className="label-tech mb-3 block text-accent-blue">
+                {initialData?.heroLabel || "Proven Maritime Excellence"}
+              </span>
+              <h1 className="heading-section md:text-4xl lg:text-5xl text-white mb-4 uppercase tracking-tight">
                 {initialData?.title || "About DELTA Impex"}
               </h1>
-              <p className="body-premium text-white/90 max-w-2xl mx-auto italic ">
-                {initialData?.heroSubtitle || "Marine & Industrial Machinery Spare Parts Solutions"}
+              <p className="text-sm md:text-base text-white/85 max-w-2xl mx-auto">
+                {initialData?.heroSubtitle ||
+                  "Stockist & Exporter of Marine Engines, Diesel Generator Sets & Genuine Ship Machinery Spares"}
               </p>
             </motion.div>
           </div>
         </section>
 
         {/* Company Profile & Legacy */}
-        <section className="py-12 sm:py-16 md:py-20 lg:py-24 bg-background">
-          <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-8 sm:gap-12 md:gap-16 items-start">
+        <section className="py-12 md:py-16 bg-background">
+          <div className="section-container">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-10 lg:gap-14 items-center">
               {/* Left Content */}
               <motion.div
-                initial={{ opacity: 0, x: -50 }}
+                initial={{ opacity: 0, x: -30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
+                transition={{ duration: 0.5 }}
+                className="space-y-4"
               >
-                <h2 className="label-tech mb-4 text-accent">{initialData?.legacyLabel || "Our Legacy"}</h2>
-                <h3 className="heading-section mb-8 uppercase tracking-tighter text-primary">
+                <h2 className="label-tech text-accent">
+                  {initialData?.legacyLabel || "Our Legacy"}
+                </h2>
+                <h3 className="heading-section uppercase tracking-tight text-primary">
                   {initialData?.legacyTitle || (
-                      <>Carrying the <span className="text-accent italic font-medium">Legacy</span> Forward</>
+                    <>
+                      Carrying the{" "}
+                      <span className="text-accent italic font-medium">
+                        Legacy
+                      </span>{" "}
+                      Forward
+                    </>
                   )}
                 </h3>
-                <div className="body-premium space-y-6">
+                <div className="text-sm md:text-base text-slate-600 space-y-4 leading-relaxed">
                   <p>
-                    {initialData?.missionStatement || "Delta Impex is a India-based company. We provide parts and machinery for ships and land-based industries."}
+                    {initialData?.missionStatement ||
+                      "Delta Impex is a Bhavnagar-based marine and industrial equipment supplier operating close to the Alang Ship Recycling Yard in Gujarat, India."}
                   </p>
                   <p>
-                    {initialData?.legacyDescription2 || "With our experience and wide network, we help ship owners and industrial clients get reliable parts at the best prices."}
+                    {initialData?.legacyDescription2 ||
+                      `Established in ${SITE_INFO.establishedYear} and driven by ${SITE_INFO.experienceYears} years of hands-on marine engineering experience, we source, inspect, recondition, and export propulsion engines, auxiliary generators, and critical ship spare parts worldwide.`}
                   </p>
                   <p>
-                    {initialData?.legacyDescription3 || "We are committed to delivering quality products and fast service to build long-term relationships with our clients."}
+                    {initialData?.legacyDescription3 ||
+                      "Our commitment is built on transparent technical condition reports, fair pricing, and rapid global logistics so shipowners and industrial plants minimize costly downtime."}
                   </p>
                 </div>
               </motion.div>
 
               {/* Right Image */}
               <motion.div
-                initial={{ opacity: 0, x: 50 }}
+                initial={{ opacity: 0, x: 30 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
-                transition={{ duration: 0.6 }}
-                className="relative mt-8 lg:mt-0 group"
+                transition={{ duration: 0.5 }}
+                className="relative group"
               >
-                <Image
-                  src="/og-image.png"
-                  alt="Delta Impex Technical Inventory"
-                  width={500}
-                  height={300}
-                  className="shadow-2xl border border-border rounded-xl"
-                />
-                <div className="absolute -bottom-8 -right-8 bg-primary p-8 hidden md:block border border-white/10 shadow-[0_20px_50px_rgba(0,0,0,0.4)]">
+                <div className="relative aspect-[4/3] w-full overflow-hidden shadow-xl border border-border">
+                  <Image
+                    src="/warehouse.png"
+                    alt="Delta Impex Marine Engine & Spare Parts Stock in Bhavnagar"
+                    fill
+                    className="object-cover"
+                    sizes="(max-width: 1024px) 100vw, 45vw"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
+                </div>
+
+                <div className="absolute -bottom-5 right-4 md:-bottom-6 md:-right-6 bg-primary p-5 md:p-6 hidden sm:block border border-white/10 shadow-2xl">
                   <div className="absolute top-0 left-0 w-full h-1 bg-gradient-to-r from-transparent via-accent to-transparent opacity-50" />
-                  <span className="font-display font-bold text-5xl text-white block leading-none">
-                    {initialData?.experienceYears || "20"}<span className="text-accent-foreground/50">+</span>
+                  <span className="font-display font-bold text-3xl md:text-4xl text-white block leading-none">
+                    {initialData?.experienceYears || "20"}
+                    <span className="text-accent-blue">+</span>
                   </span>
-                  <span className="font-tech text-white/80 text-[10px] uppercase font-bold tracking-[0.3em] block mt-3">
-                    {initialData?.experienceLabel || "Years of Mastery"}
+                  <span className="font-tech text-white/80 text-[9px] uppercase font-bold tracking-[0.25em] block mt-2">
+                    {initialData?.experienceLabel || "Years Industry Expertise"}
                   </span>
-                  <div className="mt-4 pt-4 border-t border-white/5 flex items-center gap-2">
-                    <div className="w-1.5 h-1.5 rounded-full bg-accent animate-pulse" />
-                    <span className="text-[9px] font-tech text-white/40 uppercase tracking-widest">
-                      {initialData?.experienceBadge || "Industry Leader"}
-                    </span>
-                  </div>
                 </div>
               </motion.div>
             </div>
@@ -135,39 +159,50 @@ export default function AboutContent({ initialData, footerData }: { initialData?
         </section>
 
         {/* Why Choose Us Section */}
-        <section className="py-20 bg-background border-y border-border/50">
-          <div className="container mx-auto px-6 lg:px-8">
+        <section className="py-12 md:py-16 bg-slate-50/50 border-y border-border/60">
+          <div className="section-container">
             <motion.div
-              className="text-center mb-16"
-              initial={{ opacity: 0, y: 30 }}
+              className="text-center mb-10"
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="label-tech mb-4 text-accent">{initialData?.valuesLabel || "Core Capabilities"}</h2>
-              <h3 className="heading-section mb-6 uppercase tracking-tighter text-primary">
+              <h2 className="label-tech mb-3 text-accent">
+                {initialData?.valuesLabel || "Core Capabilities"}
+              </h2>
+              <h3 className="heading-section uppercase tracking-tight text-primary">
                 {initialData?.valuesTitle || (
-                    <>Why Choose <span className="text-accent italic font-medium">Delta Impex</span></>
+                  <>
+                    Why Choose{" "}
+                    <span className="text-accent italic font-medium">
+                      Delta Impex
+                    </span>
+                  </>
                 )}
               </h3>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+            <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
               {values.map((value: any, index: number) => {
                 const Icon = getIcon(value.title);
                 return (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, y: 20 }}
+                    initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
-                    className="p-8 bg-slate-50/50 border border-border hover:border-accent/20 transition-all duration-300"
+                    transition={{ delay: index * 0.08 }}
+                    className="p-6 bg-white border border-border hover:border-accent/30 transition-all duration-300 shadow-sm"
                   >
-                    <div className="w-12 h-12 bg-primary flex items-center justify-center mb-6">
-                      <Icon className="w-6 h-6 text-white" />
+                    <div className="w-10 h-10 bg-primary flex items-center justify-center mb-4">
+                      <Icon className="w-5 h-5 text-white" />
                     </div>
-                    <h4 className="heading-sub text-base mb-4 uppercase tracking-tight text-primary">{value.title}</h4>
-                    <p className="body-text text-slate-600">{value.description}</p>
+                    <h4 className="font-display font-bold text-base mb-2 uppercase tracking-tight text-primary">
+                      {value.title}
+                    </h4>
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      {value.description}
+                    </p>
                   </motion.div>
                 );
               })}
@@ -176,119 +211,165 @@ export default function AboutContent({ initialData, footerData }: { initialData?
         </section>
 
         {/* Our Products & Services Section */}
-        <section className="py-24 bg-primary text-white overflow-hidden relative">
-          <div className="absolute inset-0 opacity-10" 
-            style={{ 
-              backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)',
-              backgroundSize: '24px 24px'
-            }} 
+        <section className="py-14 md:py-20 bg-primary text-white overflow-hidden relative">
+          <div
+            className="absolute inset-0 opacity-10"
+            style={{
+              backgroundImage:
+                "radial-gradient(circle at 2px 2px, white 1px, transparent 0)",
+              backgroundSize: "24px 24px",
+            }}
           />
-          <div className="container mx-auto px-6 lg:px-8 relative z-10">
+          <div className="section-container relative z-10">
             <motion.div
-              className="text-center mb-16"
-              initial={{ opacity: 0, y: 30 }}
+              className="text-center mb-10"
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="font-tech text-[10px] tracking-[0.4em] uppercase text-white/60 font-bold mb-4">{initialData?.portfolioLabel || "Our Portfolio"}</h2>
-              <h3 className="heading-display text-white mb-6 uppercase">
+              <h2 className="font-tech text-[10px] tracking-[0.35em] uppercase text-accent-blue font-bold mb-3">
+                {initialData?.portfolioLabel || "Our Portfolio"}
+              </h2>
+              <h3 className="heading-section text-white uppercase">
                 {initialData?.portfolioTitle || (
-                    <>Our Products <span className="text-white italic font-medium border-b-2 border-accent">& Services</span></>
+                  <>
+                    Our Products{" "}
+                    <span className="text-accent-blue italic font-medium">
+                      &amp; Services
+                    </span>
+                  </>
                 )}
               </h3>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12 max-w-6xl mx-auto">
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8 max-w-6xl mx-auto">
               {/* Marine & Ship Spare Parts */}
-              <motion.div 
-                className="bg-white/5 border border-white/10 p-8 sm:p-10 rounded-none relative group"
-                initial={{ opacity: 0, x: -30 }}
+              <motion.div
+                className="bg-white/5 border border-white/10 p-6 sm:p-8 rounded-none relative"
+                initial={{ opacity: 0, x: -20 }}
                 whileInView={{ opacity: 1, x: 0 }}
                 viewport={{ once: true }}
               >
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="w-12 h-12 bg-white flex items-center justify-center shrink-0">
-                    <Waves className="w-6 h-6 text-primary" />
+                <div className="flex items-center gap-4 mb-5">
+                  <div className="w-11 h-11 bg-white flex items-center justify-center shrink-0">
+                    <Waves className="w-5 h-5 text-primary" />
                   </div>
-                  <h4 className="heading-sub text-xl uppercase tracking-tight">{initialData?.portfolioMarineTitle || "Marine & Ship Spare Parts"}</h4>
+                  <h4 className="heading-sub text-lg uppercase tracking-tight">
+                    {initialData?.portfolioMarineTitle ||
+                      "Marine & Ship Spare Parts"}
+                  </h4>
                 </div>
-                <p className="body-text text-white/80 mb-6">{initialData?.portfolioMarineDesc || "We supply all types of ship spare parts for main and auxiliary machinery, including:"}</p>
-                <ul className="grid grid-cols-1 gap-3 mb-8">
-                  {(initialData?.portfolioMarineItems || [
-                    "Main engine & auxiliary engine spares",
-                    "Turbochargers, pumps & compressors",
-                    "Purifiers & separators",
-                    "Heat exchangers & coolers",
-                    "Electrical & navigation equipment",
-                    "Deck & engine room machinery",
-                    "All types of marine consumables"
-                  ]).map((item: string, i: number) => (
-                    <li key={i} className="flex items-center gap-3 text-sm font-medium">
-                      <span className="w-1.5 h-1.5 bg-accent rounded-full shrink-0" />
+                <p className="text-sm text-white/80 mb-5 leading-relaxed">
+                  {initialData?.portfolioMarineDesc ||
+                    "We supply comprehensive ship spare parts for main propulsion and auxiliary machinery, including:"}
+                </p>
+                <ul className="grid grid-cols-1 gap-2.5 mb-6">
+                  {(
+                    initialData?.portfolioMarineItems || [
+                      "Main propulsion & auxiliary diesel engine spares",
+                      "Turbochargers, rotors, pumps & 30-bar compressors",
+                      "HFO, diesel & lube oil purifiers and separators",
+                      "Cylinder liners, cylinder heads, pistons & crankshafts",
+                      "Plate & tube heat exchangers and coolers",
+                      "Deck, engine-room & navigation machinery",
+                    ]
+                  ).map((item: string, i: number) => (
+                    <li
+                      key={i}
+                      className="flex items-center gap-3 text-sm text-white/90"
+                    >
+                      <span className="w-1.5 h-1.5 bg-accent-blue rounded-full shrink-0" />
                       {item}
                     </li>
                   ))}
                 </ul>
-                <div className="pt-6 border-t border-white/10 flex flex-wrap gap-4">
-                  <span className="btn-text px-3 py-1 bg-white text-primary hover:bg-accent hover:text-white transition-colors">New</span>
-                  <span className="btn-text px-3 py-1 bg-white text-primary hover:bg-accent hover:text-white transition-colors">Used</span>
-                  <span className="btn-text px-3 py-1 bg-white text-primary hover:bg-accent hover:text-white transition-colors">Reconditioned</span>
+                <div className="pt-4 border-t border-white/10 flex flex-wrap gap-2.5">
+                  {["New OEM Surplus", "Reconditioned", "Used / Reusable"].map(
+                    (tag) => (
+                      <span
+                        key={tag}
+                        className="btn-text px-3 py-1 bg-white/10 text-white border border-white/15"
+                      >
+                        {tag}
+                      </span>
+                    )
+                  )}
                 </div>
               </motion.div>
 
-              {/* Industrial, Power Plant & RO */}
-              <div className="space-y-8">
-                {/* Industrial Solutions */}
-                <motion.div 
-                  className="bg-white/5 border border-white/10 p-8 rounded-none group"
-                  initial={{ opacity: 0, x: 30 }}
+              {/* Industrial, Power Plant & Workshop Rebuilding */}
+              <div className="space-y-6">
+                <motion.div
+                  className="bg-white/5 border border-white/10 p-6 sm:p-8 rounded-none"
+                  initial={{ opacity: 0, x: 20 }}
                   whileInView={{ opacity: 1, x: 0 }}
                   viewport={{ once: true }}
                 >
-                  <div className="flex items-center gap-4 mb-6">
+                  <div className="flex items-center gap-4 mb-4">
                     <div className="w-10 h-10 bg-white flex items-center justify-center shrink-0">
                       <Factory className="w-5 h-5 text-primary" />
                     </div>
-                    <h4 className="heading-sub text-lg uppercase tracking-tight">{initialData?.portfolioIndustrialTitle || "Industrial Solutions"}</h4>
+                    <h4 className="heading-sub text-lg uppercase tracking-tight">
+                      {initialData?.portfolioIndustrialTitle ||
+                        "Industrial & Power Solutions"}
+                    </h4>
                   </div>
-                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
-                    {(initialData?.portfolioIndustrialItems || ["Industrial engines", "Generator sets (gensets)", "Machinery spare parts", "Industrial equipment"]).map((item: string, i: number) => (
-                      <li key={i} className="flex items-center gap-3">
-                        <span className="w-1.5 h-1.5 bg-accent rounded-full" />
+                  <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm text-white/85">
+                    {(
+                      initialData?.portfolioIndustrialItems || [
+                        "Marine & Industrial Engines",
+                        "Diesel & Emergency Gensets",
+                        "Alternators & Control Spares",
+                        "Heavy Plant Machinery",
+                      ]
+                    ).map((item: string, i: number) => (
+                      <li key={i} className="flex items-center gap-2.5">
+                        <span className="w-1.5 h-1.5 bg-accent-blue rounded-full shrink-0" />
                         {item}
                       </li>
                     ))}
                   </ul>
                 </motion.div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-2 gap-8">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-6">
                   {/* Power Plant */}
-                  <motion.div 
-                    className="bg-white/5 border border-white/10 p-6 rounded-none group"
-                    initial={{ opacity: 0, y: 20 }}
+                  <motion.div
+                    className="bg-white/5 border border-white/10 p-6 rounded-none"
+                    initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
                   >
-                    <div className="flex items-center gap-3 mb-4">
-                      <Zap className="w-5 h-5 text-accent" />
-                      <h4 className="font-tech text-xs uppercase tracking-wider">{initialData?.portfolioPowerTitle || "Power Plant Supply"}</h4>
+                    <div className="flex items-center gap-2.5 mb-3">
+                      <Zap className="w-5 h-5 text-accent-blue" />
+                      <h4 className="font-tech text-xs uppercase tracking-wider">
+                        {initialData?.portfolioPowerTitle ||
+                          "Power Plant Supply"}
+                      </h4>
                     </div>
-                    <p className="text-[12px] text-white/60 leading-relaxed">{initialData?.portfolioPowerDesc || "Power plant equipment, engines, generators, and ongoing spare parts support."}</p>
+                    <p className="text-xs text-white/70 leading-relaxed">
+                      {initialData?.portfolioPowerDesc ||
+                        "Complete generator sets, industrial diesel engines, alternators, and ongoing spare parts support."}
+                    </p>
                   </motion.div>
 
-                  {/* RO Water Treatment */}
-                  <motion.div 
-                    className="bg-white/5 border border-white/10 p-6 rounded-none group"
-                    initial={{ opacity: 0, y: 20 }}
+                  {/* Workshop Overhauling & NDT */}
+                  <motion.div
+                    className="bg-white/5 border border-white/10 p-6 rounded-none"
+                    initial={{ opacity: 0, y: 16 }}
                     whileInView={{ opacity: 1, y: 0 }}
                     viewport={{ once: true }}
-                    transition={{ delay: 0.1 }}
+                    transition={{ delay: 0.08 }}
                   >
-                    <div className="flex items-center gap-3 mb-4">
-                      <Droplets className="w-5 h-5 text-accent" />
-                      <h4 className="font-tech text-xs uppercase tracking-wider">{initialData?.portfolioRoTitle || "RO Water Systems"}</h4>
+                    <div className="flex items-center gap-2.5 mb-3">
+                      <Wrench className="w-5 h-5 text-accent-blue" />
+                      <h4 className="font-tech text-xs uppercase tracking-wider">
+                        Overhaul &amp; NDT Testing
+                      </h4>
                     </div>
-                    <p className="text-[12px] text-white/60 leading-relaxed">{initialData?.portfolioRoDesc || "Reverse osmosis plants, water treatment equipment, and maintenance support."}</p>
+                    <p className="text-xs text-white/70 leading-relaxed">
+                      Workshop dismantling, ultrasonic/magnetic N.D. testing,
+                      valve grinding, and fuel-pump bench checks.
+                    </p>
                   </motion.div>
                 </div>
               </div>
@@ -297,49 +378,81 @@ export default function AboutContent({ initialData, footerData }: { initialData?
         </section>
 
         {/* Technical Expertise */}
-        <section className="py-24 bg-background">
-          <div className="container mx-auto px-6 lg:px-8">
+        <section className="py-12 md:py-16 bg-background">
+          <div className="section-container">
             <motion.div
-              className="text-center mb-16"
-              initial={{ opacity: 0, y: 30 }}
+              className="text-center mb-10"
+              initial={{ opacity: 0, y: 20 }}
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
             >
-              <h2 className="label-tech mb-4 text-accent">{initialData?.expertiseLabel || "Technical Expertise"}</h2>
-              <h3 className="heading-section mb-6 uppercase tracking-tighter text-primary">
+              <h2 className="label-tech mb-3 text-accent">
+                {initialData?.expertiseLabel || "Technical Expertise"}
+              </h2>
+              <h3 className="heading-section mb-4 uppercase tracking-tight text-primary">
                 {initialData?.expertiseTitle || (
-                    <>Engine & Machinery <span className="text-accent italic font-medium">Experience</span></>
+                  <>
+                    Engine &amp; Machinery{" "}
+                    <span className="text-accent italic font-medium">
+                      Experience
+                    </span>
+                  </>
                 )}
               </h3>
-              <p className="body-text max-w-3xl mx-auto italic border-l-2 border-accent pl-6 text-left md:text-center md:border-l-0 md:pl-0 text-slate-500">
-                {initialData?.expertiseDescription || "Specialized knowledge in low-speed and medium-speed marine engines, assisting routine maintenance and urgent breakdowns."}
+              <p className="text-sm md:text-base max-w-2xl mx-auto text-slate-500">
+                {initialData?.expertiseDescription ||
+                  "Specialized sourcing in two-stroke & four-stroke marine propulsion and auxiliary engines for routine maintenance and urgent vessel breakdowns."}
               </p>
             </motion.div>
 
-            <div className="grid grid-cols-1 md:grid-cols-2 gap-12">
-              {(initialData?.expertise || [
-                { 
-                  title: "MAN B&W / Sulzer Engines", 
-                  items: ["S50MC, S60MC, S70MC series", "Specialized Cylinder Components", "Fuel Pumps & Injection Systems"],
-                  footerText: "Supplying cylinder liners, pistons, fuel system parts, bearings, and valves for global ship managers."
-                },
-                { 
-                  title: "Auxiliary & Processing", 
-                  items: ["Air Compressors & Starter Motors", "Fresh Water Generators & RO Plants", "Oil Purifiers & Separation Systems"],
-                  footerText: "Ensuring technical accuracy and proper documentation for uninterrupted onboard operations."
-                },
-              ]).map((exp: any, index: number) => (
-                <div key={index} className="p-8 sm:p-12 border border-slate-200 group hover:border-accent transition-all duration-700 bg-white shadow-sm hover:shadow-xl">
-                  <div className="w-16 h-16 bg-primary flex items-center justify-center mb-8 group-hover:bg-accent transition-colors">
-                    {index === 0 ? <Shield className="w-8 h-8 text-white" /> : <Award className="w-8 h-8 text-white" />}
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-8">
+              {(
+                initialData?.expertise || [
+                  {
+                    title: "MAN B&W / Sulzer / Wärtsilä",
+                    items: [
+                      "S50MC, S60MC, S70MC & RTA Series Spares",
+                      "Cylinder Liners, Pistons, Heads & Crankshafts",
+                      "Fuel Injection Pumps & Camshaft Components",
+                    ],
+                    footerText:
+                      "Supplying dimensionally verified OEM components for global ship managers and marine repair contractors.",
+                  },
+                  {
+                    title: "CAT / Daihatsu / Yanmar / Auxiliary",
+                    items: [
+                      "Diesel Generator Sets & Auxiliary Engines",
+                      "30-Bar Air Compressors & Starting Systems",
+                      "Centrifugal Oil Purifiers & Plate Heat Exchangers",
+                    ],
+                    footerText:
+                      "Ensuring accurate part compatibility, clean inspection records, and rapid global dispatch.",
+                  },
+                ]
+              ).map((exp: any, index: number) => (
+                <div
+                  key={index}
+                  className="p-7 sm:p-8 border border-slate-200 group hover:border-accent transition-all duration-300 bg-white shadow-sm hover:shadow-lg"
+                >
+                  <div className="w-12 h-12 bg-primary flex items-center justify-center mb-5 group-hover:bg-accent transition-colors">
+                    {index === 0 ? (
+                      <Shield className="w-6 h-6 text-white" />
+                    ) : (
+                      <Award className="w-6 h-6 text-white" />
+                    )}
                   </div>
-                  <h4 className="heading-sub text-xl mb-6 uppercase tracking-tight text-primary">{exp.title}</h4>
-                  <ul className="body-text space-y-3 mb-6 text-slate-600">
+                  <h4 className="heading-sub text-lg mb-4 uppercase tracking-tight text-primary">
+                    {exp.title}
+                  </h4>
+                  <ul className="text-sm space-y-2.5 mb-5 text-slate-600">
                     {exp.items.map((item: string, i: number) => (
-                      <li key={i} className="flex items-center gap-3"><span className="w-1.5 h-1.5 bg-accent rounded-full" /> {item}</li>
+                      <li key={i} className="flex items-center gap-3">
+                        <span className="w-1.5 h-1.5 bg-accent rounded-full shrink-0" />
+                        {item}
+                      </li>
                     ))}
                   </ul>
-                  <p className="body-text text-sm italic border-t border-slate-100 pt-6 text-slate-400">
+                  <p className="text-xs italic border-t border-slate-100 pt-4 text-slate-500">
                     {exp.footerText}
                   </p>
                 </div>
@@ -348,52 +461,62 @@ export default function AboutContent({ initialData, footerData }: { initialData?
           </div>
         </section>
 
-        {/* Team Members Section */}
+        {/* Team Members Section (if populated in CMS) */}
         {initialData?.teamMembers && initialData.teamMembers.length > 0 && (
-          <section className="py-24 bg-slate-50 border-t border-border">
-            <div className="container mx-auto px-6 lg:px-8">
+          <section className="py-12 md:py-16 bg-slate-50 border-t border-border">
+            <div className="section-container">
               <motion.div
-                className="text-center mb-16"
-                initial={{ opacity: 0, y: 30 }}
+                className="text-center mb-10"
+                initial={{ opacity: 0, y: 20 }}
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
               >
-                <h2 className="label-tech mb-4 text-accent">{initialData?.teamLabel || "Our Leadership"}</h2>
-                <h3 className="heading-section mb-6 uppercase tracking-tighter text-primary">
+                <h2 className="label-tech mb-3 text-accent">
+                  {initialData?.teamLabel || "Our Leadership"}
+                </h2>
+                <h3 className="heading-section uppercase tracking-tight text-primary">
                   {initialData?.teamTitle || (
-                      <>The Minds Behind <span className="text-accent italic font-medium">Delta Impex</span></>
+                    <>
+                      The Minds Behind{" "}
+                      <span className="text-accent italic font-medium">
+                        Delta Impex
+                      </span>
+                    </>
                   )}
                 </h3>
               </motion.div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-12 max-w-6xl mx-auto">
+              <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8 max-w-5xl mx-auto">
                 {initialData.teamMembers.map((member: any, index: number) => (
                   <motion.div
                     key={index}
-                    initial={{ opacity: 0, scale: 0.9 }}
+                    initial={{ opacity: 0, scale: 0.95 }}
                     whileInView={{ opacity: 1, scale: 1 }}
                     viewport={{ once: true }}
-                    transition={{ delay: index * 0.1 }}
+                    transition={{ delay: index * 0.08 }}
                     className="group"
                   >
-                    <div className="relative aspect-[4/5] overflow-hidden grayscale hover:grayscale-0 transition-all duration-700 border border-border">
+                    <div className="relative aspect-[4/5] overflow-hidden grayscale hover:grayscale-0 transition-all duration-500 border border-border">
                       {member.imageUrl ? (
                         <Image
                           src={member.imageUrl}
                           alt={member.name}
                           fill
-                          className="object-cover transition-transform duration-700 group-hover:scale-105"
+                          className="object-cover transition-transform duration-500 group-hover:scale-105"
                         />
                       ) : (
                         <div className="w-full h-full bg-slate-200 flex items-center justify-center">
                           <Users className="w-12 h-12 text-slate-400" />
                         </div>
                       )}
-                      <div className="absolute inset-0 bg-gradient-to-t from-primary/80 via-transparent to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-500" />
                     </div>
-                    <div className="mt-6 text-center">
-                      <h4 className="heading-sub text-lg uppercase tracking-tight text-primary mb-1">{member.name}</h4>
-                      <p className="font-tech text-[10px] uppercase tracking-[0.2em] text-accent font-bold">{member.role}</p>
+                    <div className="mt-4 text-center">
+                      <h4 className="font-display font-bold text-base uppercase tracking-tight text-primary">
+                        {member.name}
+                      </h4>
+                      <p className="font-tech text-[10px] uppercase tracking-[0.2em] text-accent font-bold">
+                        {member.role}
+                      </p>
                     </div>
                   </motion.div>
                 ))}
@@ -403,40 +526,58 @@ export default function AboutContent({ initialData, footerData }: { initialData?
         )}
 
         {/* Quality Promise */}
-        <section className="py-24 bg-primary text-white relative overflow-hidden">
-          <div className="absolute inset-0 opacity-5" 
-            style={{ 
-              backgroundImage: 'linear-gradient(rgba(255,255,255,.1) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.1) 1px, transparent 1px)',
-              backgroundSize: '100px 100px'
-            }} 
-          />
-          
-          <div className="container mx-auto px-6 lg:px-8 relative z-10">
+        <section className="py-12 md:py-16 bg-primary text-white relative overflow-hidden">
+          <div className="section-container relative z-10">
             <div className="max-w-4xl">
-              <h2 className="label-tech mb-6 text-accent">{initialData?.promiseLabel || "Our Promise"}</h2>
-              <h3 className="heading-display text-white mb-8 uppercase">
-                {initialData?.promiseTitle ? initialData.promiseTitle.split('\n').map((line: string, i: number) => (
-                  <span key={i}>{line}<br /></span>
-                )) : (
-                  <>Quality Without <br/> <span className="text-accent italic">Compromise</span></>
+              <h2 className="label-tech mb-3 text-accent-blue">
+                {initialData?.promiseLabel || "Our Promise"}
+              </h2>
+              <h3 className="heading-section text-white mb-4 uppercase">
+                {initialData?.promiseTitle ? (
+                  initialData.promiseTitle.split("\n").map((line: string, i: number) => (
+                    <span key={i}>
+                      {line}
+                      <br />
+                    </span>
+                  ))
+                ) : (
+                  <>
+                    Quality Without{" "}
+                    <span className="text-accent-blue italic">Compromise</span>
+                  </>
                 )}
               </h3>
-              <p className="body-premium text-white/80 mb-6">
-                {initialData?.promiseDesc || "Across all machinery categories, one principle remains constant: we do not compromise on quality or technical accuracy."}
+              <p className="text-base text-white/85 mb-4 leading-relaxed">
+                {initialData?.promiseDesc ||
+                  "Across all marine engines, generator sets, and spare part categories, one principle remains constant: strict technical accuracy."}
               </p>
-              <p className="body-text text-white/50 italic border-l-2 border-accent pl-6 max-w-2xl">
-                {initialData?.promiseNote || "Every component is stocked after complete inspection and N.D. Test. We promise honest communication, fair prices, and reliable parts so you never have to worry about quality or delays."}
+              <p className="text-sm text-white/70 italic border-l-2 border-accent pl-4 max-w-2xl">
+                {initialData?.promiseNote ||
+                  "Every component is stocked after thorough visual, dimensional, and N.D. inspection. We promise honest condition grading, transparent pricing, and dependable export logistics."}
               </p>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-12 border-t border-white/10 pt-12">
-                {(initialData?.promiseDetails || [
-                  { label: "New OEM Surplus", desc: "Genuine parts from recycled ship stores." },
-                  { label: "Reconditioned", desc: "Tested on bench with full reports." },
-                  { label: "Ready Stock", desc: "Immediate delivery for urgent breakdowns." },
-                ]).map((detail: any, i: number) => (
-                  <div key={i} className="font-sans">
-                      <h4 className="heading-sub text-sm text-white uppercase tracking-widest mb-2">{detail.label}</h4>
-                      <p className="text-xs text-white/40">{detail.desc}</p>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8 border-t border-white/10 pt-8">
+                {(
+                  initialData?.promiseDetails || [
+                    {
+                      label: "New OEM Surplus",
+                      desc: "Unused genuine spares sourced from vessel stores.",
+                    },
+                    {
+                      label: "Reconditioned",
+                      desc: "Overhauled and verified with technical inspection reports.",
+                    },
+                    {
+                      label: "Ready Stock",
+                      desc: "Fast dispatch from Bhavnagar & Alang to 150+ ports.",
+                    },
+                  ]
+                ).map((detail: any, i: number) => (
+                  <div key={i}>
+                    <h4 className="font-display font-bold text-sm text-white uppercase tracking-widest mb-1.5">
+                      {detail.label}
+                    </h4>
+                    <p className="text-xs text-white/65">{detail.desc}</p>
                   </div>
                 ))}
               </div>

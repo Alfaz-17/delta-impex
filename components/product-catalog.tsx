@@ -2,7 +2,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { Loader2, Search, FileText, ChevronLeft, ChevronRight, ArrowRight, Filter } from "lucide-react";
+import { Search, FileText, ChevronLeft, ChevronRight, ArrowRight, Filter, ShieldCheck } from "lucide-react";
 import { FadeInOnScroll } from "@/components/fade-in-on-scroll";
 import { motion, AnimatePresence } from "framer-motion";
 
@@ -11,6 +11,7 @@ interface ProductCatalogProps {
   divisionName: string;
   initialProducts?: any[];
   initialDivisions?: any[];
+  hideHeader?: boolean;
 }
 
 const ITEMS_PER_PAGE = 12;
@@ -22,7 +23,8 @@ export function ProductCatalog({
   divisionSlug, 
   divisionName,
   initialProducts = [],
-  initialDivisions = []
+  initialDivisions = [],
+  hideHeader = false,
 }: ProductCatalogProps) {
   const searchParams = useSearchParams();
   const initialCategory = searchParams.get("category") || searchParams.get("categoryId") || "all";
@@ -50,10 +52,15 @@ export function ProductCatalog({
         const filteredCats = STATIC_CATEGORIES.filter((cat: any) => cat.division === divisionSlug);
         setCategories(filteredCats);
 
-        // Fetch ALL products so search is global across all divisions and categories
+        // Fetch ALL products so search is global across categories
         const prodRes = await fetch(`/api/products`);
         const prodData = await prodRes.json();
-        setProducts(Array.isArray(prodData) ? prodData : []);
+        const productList = Array.isArray(prodData)
+          ? prodData
+          : Array.isArray(prodData?.products)
+            ? prodData.products
+            : [];
+        setProducts(productList);
       } catch (error) {
         console.error("Error fetching catalog data:", error);
       } finally {
@@ -126,58 +133,61 @@ export function ProductCatalog({
   };
 
   return (
-    <div className="min-h-screen bg-background">
-      {/* 01. PREMIUM PAGE HEADER (Dark Contrast) */}
-      <section className="bg-primary pt-32 pb-24 relative overflow-hidden">
-        <div className="absolute inset-0 opacity-5" 
-          style={{ 
-            backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)',
-            backgroundSize: '32px 32px'
-          }} 
-        />
-        <div className="absolute top-0 right-0 w-1/3 h-full bg-accent/10 skew-x-12 translate-x-1/2 pointer-events-none" />
-        
-        <div className="section-container relative z-10">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            className="max-w-4xl"
-          >
-            <p className="label-tech text-accent mb-4">Our Products</p>
-            <h1 className="heading-display text-white mb-6 uppercase tracking-tighter">
-              {divisionName} <span className="text-accent italic font-medium">Catalog.</span>
-            </h1>
-            <p className="body-premium text-white/70 max-w-2xl italic border-l-2 border-accent pl-6">
-              High-quality spare parts and machinery for all your needs.
-            </p>
-          </motion.div>
-        </div>
-      </section>
+    <div className="bg-background">
+      {/* 01. PAGE HEADER */}
+      {!hideHeader && (
+        <section className="bg-primary pt-28 pb-16 md:pt-32 md:pb-20 relative overflow-hidden">
+          <div className="absolute inset-0 opacity-5" 
+            style={{ 
+              backgroundImage: 'radial-gradient(circle at 2px 2px, white 1px, transparent 0)',
+              backgroundSize: '32px 32px'
+            }} 
+          />
+          <div className="absolute top-0 right-0 w-1/3 h-full bg-accent/10 skew-x-12 translate-x-1/2 pointer-events-none" />
+          
+          <div className="section-container relative z-10">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              className="max-w-3xl"
+            >
+              <p className="label-tech text-accent-blue mb-3">Our Inventory</p>
+              <h1 className="heading-section md:text-4xl text-white mb-4 uppercase tracking-tight">
+                {divisionName} <span className="text-accent-blue italic font-medium">Catalog.</span>
+              </h1>
+              <p className="text-sm md:text-base text-white/75 max-w-2xl border-l-2 border-accent pl-4">
+                Tested new, reconditioned, and used marine propulsion engines, diesel generator sets, crankshafts, and ship machinery spare parts ready for global dispatch.
+              </p>
+            </motion.div>
+          </div>
+        </section>
+      )}
 
       {/* 02. VISUAL CATEGORY FILTER & SEARCH */}
-      <section className="relative z-20 -mt-12">
+      <section className={`relative z-20 ${hideHeader ? "pt-8" : "-mt-8"}`}>
         <div className="section-container">
-          <div className="bg-white border border-border shadow-2xl p-6 md:p-10 space-y-10">
+          <div className="bg-white border border-border shadow-xl p-5 md:p-7 space-y-6">
             {/* Search Box (Top) */}
             <div className="relative w-full max-w-2xl mx-auto">
-              <Search className="absolute left-6 top-1/2 -translate-y-1/2 w-5 h-5 text-accent" />
+              <Search className="absolute left-5 top-1/2 -translate-y-1/2 w-4 h-4 text-accent" />
               <input 
                 type="text" 
                 placeholder="Search by part name, engine model, or technical code..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
-                className="w-full pl-16 pr-6 py-5 bg-slate-50 border border-slate-100 font-sans text-sm font-medium text-primary focus:outline-none focus:border-accent transition-all placeholder:text-slate-300 shadow-inner"
+                className="w-full pl-12 pr-5 py-3.5 bg-slate-50 border border-slate-200 font-sans text-sm font-medium text-primary focus:outline-none focus:border-accent transition-all placeholder:text-slate-400"
                />
             </div>
 
             {/* Visual Category Scroller */}
-            <div className="space-y-6">
+            <div className="space-y-4">
               <div className="flex items-center justify-between">
-                <h3 className="font-tech text-[10px] font-bold uppercase tracking-[0.3em] text-primary/40">Select Specialty</h3>
-                <div className="h-px flex-1 bg-slate-100 mx-6" />
+                <h3 className="font-tech text-[10px] font-bold uppercase tracking-[0.3em] text-primary/50">Filter By Category</h3>
+                <div className="h-px flex-1 bg-slate-100 mx-4" />
+                <span className="font-tech text-[10px] font-bold uppercase tracking-widest text-slate-400">{filteredProducts.length} Items</span>
               </div>
 
-              <div className="flex overflow-x-auto gap-4 md:gap-8 pb-4 no-scrollbar -mx-2 px-2">
+              <div className="flex overflow-x-auto gap-4 md:gap-6 pb-2 no-scrollbar -mx-1 px-1">
                 {/* 'All' Option */}
                 <button
                   onClick={() => setActiveCategory("all")}
@@ -228,7 +238,7 @@ export function ProductCatalog({
       </section>
 
       {/* 03. PRODUCT GRID & CATEGORY CONTENT */}
-      <section className="py-20 md:py-32">
+      <section className="py-12 md:py-16">
         <div className="section-container">
           {isLoading ? (
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-8">
@@ -429,19 +439,18 @@ export function ProductCatalog({
             </>
           )}
 
-          {/* SEO Optimized Category Description (Moved to bottom) */}
-          <div className="max-w-4xl mt-32 pt-16 border-t border-slate-100 space-y-6">
-            <h2 className="heading-sub text-3xl text-primary uppercase">
+          {/* SEO Optimized Category Description */}
+          <div className="max-w-4xl mt-16 pt-12 border-t border-slate-100 space-y-4">
+            <h2 className="heading-sub text-2xl text-primary uppercase">
               Reliable <span className="text-accent italic font-medium">{divisionName}</span> Equipment.
             </h2>
-            <p className="body-premium text-slate-600 leading-relaxed">
-              Explore our extensive inventory of {divisionName.toLowerCase()} solutions, specifically curated for technical reliability and performance. 
-              As a leading supplier based Alang Gujrat , India, Delta Impex specializes in sourcing high-quality {divisionSlug === 'marine-industrial' ? 'marine engine spares, ship machinery, and industrial components' : 'advanced RO water treatment systems and desalination plant parts'} for global clients.
+            <p className="body-text text-slate-600 leading-relaxed">
+              Explore our extensive inventory of {divisionName.toLowerCase()} solutions, curated for marine propulsion reliability and industrial power performance. 
+              Based in Bhavnagar near the Alang Ship Recycling Yard, Gujarat, India, Delta Impex specializes in supplying marine engine spares, diesel generator sets, crankshafts, turbochargers, purifiers, and industrial machinery components to shipowners and operators worldwide.
             </p>
             <p className="text-sm text-slate-500 font-sans leading-relaxed">
-              Every part in our catalog undergoes rigorous technical verification to meet international maritime and industrial standards. 
-              Whether you are looking for new, reconditioned, or second-hand machinery, our engineering team ensures that you receive the most cost-effective and durable solutions 
-              delivered to any major port worldwide.
+              Every component in our inventory undergoes systematic dismantling, cleaning, non-destructive testing (NDT), and dimensional inspection before dispatch. 
+              Whether you require brand-new OEM surplus, reconditioned assemblies, or tested reusable spares, we arrange rapid air and sea freight to 150+ major ports globally.
             </p>
           </div>
         </div>

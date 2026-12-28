@@ -4,7 +4,7 @@ import Category from "@/lib/models/Category";
 import Division from "@/lib/models/Division";
 import Product from "@/lib/models/Product";
 import { getServerSession } from "next-auth";
-import { authOptions } from "@/app/api/auth/[...nextauth]/route";
+import { authOptions } from "@/lib/auth";
 import mongoose from "mongoose";
 
 function slugify(value: string) {

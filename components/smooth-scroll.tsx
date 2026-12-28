@@ -23,7 +23,6 @@ export function SmoothScroll({ children }: { children: React.ReactNode }) {
       smoothWheel: true,
       wheelMultiplier: 1.0, // Standard multiplier for consistent feel
       lerp: 0.04, // Lower lerp for extremely smooth interpolation
-      smoothTouch: false,
       touchMultiplier: 1.5,
     });
 

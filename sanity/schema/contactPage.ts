@@ -15,7 +15,7 @@ export default defineType({
       name: 'description',
       title: 'Description',
       type: 'text',
-      initialValue: 'Get in touch with our experts for inquiries about marine spares or RO solutions.',
+      initialValue: 'Get in touch with our experts for inquiries about marine propulsion engines, diesel generator sets, and ship spare parts.',
     }),
     defineField({
       name: 'contactEmail',

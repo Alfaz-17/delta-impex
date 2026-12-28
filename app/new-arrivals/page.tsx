@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import { Header } from "@/components/header";
 import { FooterSection } from "@/components/sections/footer-section";
 import { FeaturedProductsSection } from "@/components/sections/featured-products-section";
@@ -7,90 +8,99 @@ import connectToDatabase from "@/lib/mongodb";
 import Product from "@/lib/models/Product";
 import Division from "@/lib/models/Division";
 import { STATIC_CATEGORIES } from "@/lib/categories";
+import { SITE_INFO } from "@/lib/site";
 import { NewArrivalsHero } from "./new-arrivals-hero";
+
+export const metadata: Metadata = {
+  title: "New Arrivals | Latest Marine Engines & Spares | Delta Impex",
+  description:
+    "Browse newly stocked marine propulsion engines, diesel generator sets, crankshafts, and ship machinery spare parts available for immediate dispatch from Bhavnagar, India.",
+  alternates: {
+    canonical: `${SITE_INFO.domain}/new-arrivals`,
+  },
+};
 
 export const revalidate = 3600;
 
 async function getNewArrivalsData() {
   await connectToDatabase();
-  
-  const getProductsForDivision = async (slug: string) => {
-    const division = await Division.findOne({ slug });
-    if (!division) return [];
-    
-    const productsRaw = await Product.find({ 
-      division: division._id,
-      isFeatured: true // For now using featured as "new arrivals" or we could add a new field
-    })
-    .limit(8)
+
+  const division = await Division.findOne({ slug: "marine-industrial" });
+  if (!division) return { marineProducts: [] };
+
+  let productsRaw = await Product.find({
+    division: division._id,
+    isFeatured: true,
+  })
+    .sort({ createdAt: -1 })
+    .limit(12)
     .lean();
 
-    return productsRaw.map((p: any) => {
-      const cat = STATIC_CATEGORIES.find((c) => c.slug === p.category);
-      return {
-        ...p,
-        _id: p._id.toString(),
-        division: { _id: p.division.toString(), name: division.name, slug: division.slug },
-        category: cat ? { name: cat.name, slug: cat.slug } : { name: p.category, slug: p.category },
-      };
-    });
-  };
+  if (!productsRaw.length) {
+    productsRaw = await Product.find({ division: division._id })
+      .sort({ createdAt: -1 })
+      .limit(12)
+      .lean();
+  }
 
-  const [marineProducts, roProducts] = await Promise.all([
-    getProductsForDivision("marine-industrial"),
-    getProductsForDivision("ro-solutions")
-  ]);
+  const marineProducts = productsRaw.map((p: any) => {
+    const cat = STATIC_CATEGORIES.find((c) => c.slug === p.category);
+    return {
+      ...p,
+      _id: p._id.toString(),
+      division: {
+        _id: p.division.toString(),
+        name: division.name,
+        slug: division.slug,
+      },
+      category: cat
+        ? { name: cat.name, slug: cat.slug }
+        : { name: p.category, slug: p.category },
+    };
+  });
 
-  return { marineProducts, roProducts };
+  return { marineProducts };
 }
 
 export default async function NewArrivalsPage() {
-  const { marineProducts, roProducts } = await getNewArrivalsData();
+  const { marineProducts } = await getNewArrivalsData();
 
   return (
     <main className="min-h-screen bg-background">
       <Header />
-      
+
       <NewArrivalsHero />
 
-      {/* 02. NEW ARRIVALS GRID (Dark Mode Sections) */}
-      <div className="space-y-0">
-        <FeaturedProductsSection 
-          divisionSlug="marine-industrial" 
-          hideTabs={true} 
-          featuredOnly={true}
-          title="Marine Components." 
-          subtitle="Latest Marine Arrivals"
-          isDark={false}
-          initialProducts={marineProducts}
-        />
-        
-        <FeaturedProductsSection 
-          divisionSlug="ro-solutions" 
-          hideTabs={true} 
-          featuredOnly={true}
-          title="Water Solutions." 
-          subtitle="New Water Tech"
-          isDark={true}
-          initialProducts={roProducts}
-        />
-      </div>
+      {/* New Arrivals Grid */}
+      <FeaturedProductsSection
+        divisionSlug="marine-industrial"
+        hideTabs={true}
+        featuredOnly={true}
+        title="Marine Components."
+        subtitle="Latest Stock Additions"
+        isDark={false}
+        initialProducts={marineProducts}
+      />
 
-      {/* 03. CTA SECTION */}
-      <section className="py-24 bg-white border-t border-slate-100 text-center">
+      {/* CTA Section */}
+      <section className="py-12 md:py-16 bg-slate-50/60 border-t border-border text-center">
         <div className="section-container">
           <FadeInOnScroll>
-            <h2 className="heading-display text-primary uppercase tracking-tighter mb-8">Looking for a <span className="text-accent italic font-medium">Specific</span> Part?</h2>
-            <div className="flex flex-wrap justify-center gap-6">
-              <Link 
-                href="/products" 
-                className="px-10 py-5 bg-primary text-white font-display font-bold uppercase text-xs tracking-widest hover:bg-accent transition-all shadow-xl"
+            <h2 className="heading-section text-primary uppercase tracking-tight mb-6">
+              Looking for a{" "}
+              <span className="text-accent italic font-medium">Specific</span>{" "}
+              Part?
+            </h2>
+            <div className="flex flex-wrap justify-center gap-4">
+              <Link
+                href="/products"
+                className="px-8 py-3.5 bg-primary text-white font-display font-bold uppercase text-xs tracking-widest hover:bg-accent transition-all shadow-lg"
               >
                 Browse Full Catalog
               </Link>
-              <Link 
-                href="/contact" 
-                className="px-10 py-5 border-2 border-primary text-primary font-display font-bold uppercase text-xs tracking-widest hover:bg-primary hover:text-white transition-all"
+              <Link
+                href="/contact"
+                className="px-8 py-3.5 border border-primary text-primary font-display font-bold uppercase text-xs tracking-widest hover:bg-primary hover:text-white transition-all"
               >
                 Inquire Now
               </Link>

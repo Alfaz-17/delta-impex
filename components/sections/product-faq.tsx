@@ -49,21 +49,21 @@ export function ProductFAQ({ productName }: ProductFAQProps) {
   };
 
   return (
-    <section className="py-24 bg-slate-50/50 border-y border-slate-100">
+    <section className="mt-12 py-12 md:py-16 bg-slate-50/50 border-y border-slate-100">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }}
       />
       
       <div className="section-container">
-        <div className="grid grid-cols-1 lg:grid-cols-3 gap-16">
+        <div className="grid grid-cols-1 lg:grid-cols-3 gap-10">
           <div className="lg:col-span-1">
-            <p className="label-tech text-accent mb-4">Technical Q&A</p>
-            <h2 className="heading-display text-primary text-3xl uppercase tracking-tighter">
+            <p className="label-tech text-accent mb-3">Technical Q&amp;A</p>
+            <h2 className="heading-section text-primary uppercase tracking-tight">
               Common <span className="text-accent italic font-medium">Questions.</span>
             </h2>
-            <p className="body-text text-slate-500 mt-6 max-w-sm">
-              Find quick answers to technical inquiries regarding {productName} and our global supply services.
+            <p className="text-sm text-slate-500 mt-4 max-w-sm leading-relaxed">
+              Find quick answers regarding {productName}, NDT inspection standards, and global port dispatch.
             </p>
           </div>
           

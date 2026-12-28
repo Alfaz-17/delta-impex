@@ -3,7 +3,6 @@
 import { useState, useEffect } from "react";
 import { useRouter, useSearchParams, usePathname } from "next/navigation";
 import { motion } from "framer-motion";
-
 import { Skeleton } from "@/components/ui/skeleton";
 
 export function DivisionSwitcher() {
@@ -20,11 +19,11 @@ export function DivisionSwitcher() {
       try {
         const res = await fetch("/api/divisions");
         const data = await res.json();
-        setDivisions(data);
-        
-        // Default to first division if none selected
-        if (!activeId && data.length > 0) {
-          updateQuery(data[0]._id);
+        const list = Array.isArray(data) ? data : [];
+        setDivisions(list);
+
+        if (list.length > 0 && (!activeId || !list.some((d) => d._id === activeId))) {
+          updateQuery(list[0]._id);
         }
       } catch (error) {
         console.error("Failed to fetch divisions", error);
@@ -38,16 +37,26 @@ export function DivisionSwitcher() {
   const updateQuery = (id: string) => {
     const params = new URLSearchParams(searchParams.toString());
     params.set("divisionId", id);
-    router.push(`${pathname}?${params.toString()}`);
+    router.replace(`${pathname}?${params.toString()}`);
   };
 
+  if (!isLoading && divisions.length <= 1) {
+    const activeDivision = divisions[0];
+    if (!activeDivision) return null;
+    return (
+      <div className="inline-flex items-center gap-2 px-4 py-2 bg-muted/50 rounded-xl border border-border mb-6">
+        <span className="w-2 h-2 rounded-full bg-accent" />
+        <span className="text-xs font-bold uppercase tracking-widest text-primary">
+          {activeDivision.name}
+        </span>
+      </div>
+    );
+  }
+
   return (
-    <div className="flex p-1.5 bg-muted/50 rounded-xl w-fit border border-border mb-8 gap-2">
+    <div className="flex p-1.5 bg-muted/50 rounded-xl w-fit border border-border mb-6 gap-2">
       {isLoading ? (
-        <>
-          <Skeleton className="h-9 w-24 rounded-lg" />
-          <Skeleton className="h-9 w-24 rounded-lg" />
-        </>
+        <Skeleton className="h-9 w-36 rounded-lg" />
       ) : (
         divisions.map((div) => {
           const isActive = activeId === div._id;

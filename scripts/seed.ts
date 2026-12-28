@@ -48,7 +48,7 @@ const seedData = async () => {
       { name: "Outboard Motors", slug: "outboard-motors", division: divPropulsion },
       { name: "Marine Gensets", slug: "marine-gensets", division: divPower },
       { name: "Industrial Generators", slug: "industrial-generators", division: divPower },
-      { name: "Fuel Water Separators", slug: "fuel-water-separators", division: divFiltration },
+      { name: "Marine Purifiers", slug: "marine-purifiers", division: divFiltration },
       { name: "Oil Filtration", slug: "oil-filtration", division: divFiltration },
       { name: "Gasket Kits", slug: "gasket-kits", division: divSpares },
       { name: "Turbochargers", slug: "turbochargers", division: divSpares }
@@ -57,7 +57,7 @@ const seedData = async () => {
     const catInboard = categories.find(c => c.slug === "inboard-engines")!._id;
     const catOutboard = categories.find(c => c.slug === "outboard-motors")!._id;
     const catGenset = categories.find(c => c.slug === "marine-gensets")!._id;
-    const catSeparator = categories.find(c => c.slug === "fuel-water-separators")!._id;
+    const catSeparator = categories.find(c => c.slug === "marine-purifiers")!._id;
     const catTurbo = categories.find(c => c.slug === "turbochargers")!._id;
 
     // 3. Create Products

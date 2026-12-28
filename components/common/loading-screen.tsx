@@ -15,7 +15,7 @@ export function LoadingScreen() {
     "Establishing Secure Connection...",
     "Initializing Marine Database...",
     "Syncing Technical Schematics...",
-    "Calibrating RO Systems...",
+    "Verifying Marine & Industrial Stock...",
     "Delta Impex Ready."
   ];
 

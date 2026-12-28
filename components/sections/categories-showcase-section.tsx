@@ -1,20 +1,15 @@
 "use client";
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { Anchor, Droplet, ArrowRight, Globe } from "lucide-react";
+import { Anchor, ArrowRight, Globe } from "lucide-react";
 import { MarineLoader } from "@/components/ui/marine-loader";
 import Link from "next/link";
 
 const divisionMeta: Record<string, { description: string; tag: string; image: string }> = {
   "marine-industrial": {
-    description: "Reliable supplier of ship spare parts and industrial equipment. Specializing in main engines, turbochargers, and auxiliary machinery.",
+    description: "Reliable supplier of ship spare parts, marine propulsion engines, diesel generator sets, and industrial machinery. Sourced near Alang Ship Recycling Yard with strict NDT inspection.",
     tag: "Maritime Excellence",
     image: "/images/mood/hero-marine-sunset.png"
-  },
-  "ro-solutions": {
-    description: "Advanced RO systems for marine and land-based industries, converting seawater into pure drinking water with technical precision.",
-    tag: "Technical Solutions",
-    image: "/images/mood/ro-water-flow.png"
   },
 };
 
@@ -61,7 +56,7 @@ export function CategoriesShowcaseSection() {
             </h2>
           </div>
           <p className="body-text max-w-md lg:mb-8">
-            Specialized solutions delivering high-quality marine engine components and advanced water treatment technologies across industrial sectors.
+            Specialized solutions delivering high-quality marine propulsion engines, diesel generator sets, and industrial spare parts across global fleets.
           </p>
         </div>
 
@@ -70,13 +65,12 @@ export function CategoriesShowcaseSection() {
             <MarineLoader size="lg" />
           </div>
         ) : (
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-8 lg:gap-12">
+          <div className="grid grid-cols-1 gap-8 lg:gap-12">
             {categories.map((division) => {
-              const meta = divisionMeta[division.slug] || { description: "", tag: "" };
-              const isMarineDivision = division.slug === "marine-industrial";
+              const meta = divisionMeta[division.slug] || divisionMeta["marine-industrial"];
               
               return (
-                <div key={division._id} className="group relative rounded-3xl border border-border/20 overflow-hidden p-8 md:p-12 hover:border-primary/50 transition-all duration-700 min-h-[500px] flex flex-col justify-end">
+                <div key={division._id} className="group relative rounded-3xl border border-border/20 overflow-hidden p-8 md:p-12 hover:border-primary/50 transition-all duration-700 min-h-[420px] flex flex-col justify-end">
                   
                   {/* Background Image Layer */}
                   <div className="absolute inset-0 z-0">
@@ -93,8 +87,8 @@ export function CategoriesShowcaseSection() {
                     {/* Top: Division Header */}
                     <div className="mb-10">
                       <div className="flex items-center justify-between mb-8">
-                        <div className={`w-14 h-14 rounded-2xl flex items-center justify-center ${isMarineDivision ? 'bg-primary/20 text-primary shadow-lg shadow-primary/20' : 'bg-accent/20 text-accent shadow-lg shadow-accent/20'} backdrop-blur-md`}>
-                          {isMarineDivision ? <Anchor className="w-6 h-6" /> : <Droplet className="w-6 h-6" />}
+                        <div className="w-14 h-14 rounded-2xl flex items-center justify-center bg-primary/20 text-primary shadow-lg shadow-primary/20 backdrop-blur-md">
+                          <Anchor className="w-6 h-6" />
                         </div>
                         <span className="label-tech !mb-0 !text-muted-foreground">
                           {meta.tag}

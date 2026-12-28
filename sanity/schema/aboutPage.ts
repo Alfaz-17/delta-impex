@@ -109,7 +109,7 @@ export default defineType({
       initialValue: [
         { title: "Tested & Verified", description: "Every spare part is thoroughly checked to ensure it works perfectly before we ship it to you." },
         { title: "Worldwide Shipping", description: "We deliver products quickly to ports and factories all over the world." },
-        { title: "Expert Knowledge", description: "Our team has years of experience with marine engines, machinery, and water treatment systems." },
+        { title: "Expert Knowledge", description: "Our team has 20+ years of expertise with marine propulsion engines, diesel generator sets, and ship spares." },
         { title: "Fast Delivery", description: "We focus on quick turnarounds so your ship or factory can keep running without delays." },
       ],
     }),
@@ -184,18 +184,6 @@ export default defineType({
       type: 'text',
       initialValue: 'Power plant equipment, engines, generators, and ongoing spare parts support.',
     }),
-    defineField({
-      name: 'portfolioRoTitle',
-      title: 'Portfolio RO Title',
-      type: 'string',
-      initialValue: 'RO Water Systems',
-    }),
-    defineField({
-      name: 'portfolioRoDesc',
-      title: 'Portfolio RO Description',
-      type: 'text',
-      initialValue: 'Reverse osmosis plants, water treatment equipment, and maintenance support.',
-    }),
 
     // --- Expertise Section ---
     defineField({
@@ -238,7 +226,7 @@ export default defineType({
         },
         { 
           title: "Auxiliary & Processing", 
-          items: ["Air Compressors & Starter Motors", "Fresh Water Generators & RO Plants", "Oil Purifiers & Separation Systems"],
+          items: ["Air Compressors & Starter Motors", "Heat Exchangers & Plate Coolers", "Oil Purifiers & Separation Systems"],
           footerText: "Ensuring technical accuracy and proper documentation for uninterrupted onboard operations."
         },
       ],

@@ -10,9 +10,33 @@ const nextConfig = {
         hostname: 'res.cloudinary.com',
         pathname: '/**',
       },
+      {
+        protocol: 'https',
+        hostname: 'cdn.sanity.io',
+        pathname: '/**',
+      },
     ],
     formats: ['image/avif', 'image/webp'],
     minimumCacheTTL: 60,
+  },
+  async redirects() {
+    return [
+      {
+        source: '/divisions/ro-solutions',
+        destination: '/divisions/marine-industrial',
+        permanent: true,
+      },
+      {
+        source: '/divisions/ro-water',
+        destination: '/divisions/marine-industrial',
+        permanent: true,
+      },
+      {
+        source: '/services/ro-water-treatment-plants',
+        destination: '/services',
+        permanent: true,
+      },
+    ];
   },
   webpack: (config, { isServer }) => {
     config.experiments = {

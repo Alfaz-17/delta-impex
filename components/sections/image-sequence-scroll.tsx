@@ -194,8 +194,8 @@ export function ImageSequenceScroll() {
             Industrial <br /> Scale.
           </h3>
           <p className="font-sans text-xs uppercase tracking-widest text-foreground/50 leading-relaxed">
-            From auxiliary engines to high-pressure <br />
-            RO membranes for global operations.
+            From auxiliary engines to industrial <br />
+            generator sets for global operations.
           </p>
         </motion.div>
 

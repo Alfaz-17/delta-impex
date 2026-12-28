@@ -106,7 +106,14 @@ export function ProductFormContent() {
       if (!res.ok) {
         throw new Error(data?.error || "Failed to load divisions");
       }
-      setDivisions(data);
+      const list = Array.isArray(data) ? data : [];
+      setDivisions(list);
+      if (!editingId && !activeDivisionId && list.length > 0) {
+        setFormData((prev) => ({
+          ...prev,
+          division: prev.division || list[0]._id,
+        }));
+      }
     } catch {
       toast.error("Failed to load divisions");
     }
