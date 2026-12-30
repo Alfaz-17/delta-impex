@@ -54,7 +54,7 @@ export function FooterSection({ data }: { data?: any }) {
       <div className="relative z-10 border-t border-white/[0.06] section-container py-12 md:py-16">
         <div className="grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-12">
           <div className="lg:col-span-5 space-y-4">
-            <Link href="/" className="relative block h-14 w-36">
+            <Link href="/" className="relative block h-20 w-48">
               <Image
                 src="/logo.webp"
                 alt="Delta Impex Logo"

@@ -75,14 +75,14 @@ export function Header() {
           style={{ scaleX: scrollProgress }}
         />
 
-        <div className="flex items-center justify-between h-[52px] relative z-10">
+        <div className="flex items-center justify-between gap-4 h-[60px] relative z-10">
           {/* Logo */}
-          <div className="flex items-center">
+          <div className="flex items-center shrink-0">
             <Link
               href="/"
-              className="relative h-10 w-32 md:w-40 transition-transform hover:scale-105 duration-300"
+              className="relative h-12 w-44 sm:w-52 md:w-64 lg:w-72 transition-transform hover:scale-105 duration-300"
             >
-              <div className="absolute top-1/2 -translate-y-1/2 left-0 w-[165px] h-[70px] md:w-[195px] md:h-[82px] mt-0.5 pointer-events-none">
+              <div className="absolute top-1/2 -translate-y-1/2 left-0 w-[240px] h-[105px] sm:w-[290px] sm:h-[125px] md:w-[340px] md:h-[145px] mt-1 pointer-events-none">
                 <Image
                   src="/logo.webp"
                   alt="Delta Impex Logo"
@@ -95,12 +95,12 @@ export function Header() {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-6 xl:gap-9 absolute left-1/2 -translate-x-1/2">
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-9">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               const linkClasses = `text-[10px] font-black uppercase tracking-[0.25em] transition-all group relative whitespace-nowrap ${
-                isActive ? "text-white" : "text-white/75 hover:text-white"
-              }`;
+                isActive ? "text-white" : "text-white/85 hover:text-white"
+              } ${!isScrolled && isHome ? "drop-shadow-[0_1px_4px_rgba(0,0,0,0.75)]" : ""}`;
 
               if (link.dropdownId) {
                 return (

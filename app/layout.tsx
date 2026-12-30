@@ -72,10 +72,10 @@ export const metadata: Metadata = {
     siteName: 'Delta Impex',
     images: [
       {
-        url: '/images/hero-warehouse.png',
-        width: 1672,
-        height: 941,
-        alt: 'Delta Impex Marine Engines & Ship Spare Parts Warehouse',
+        url: '/images/hero.jpeg',
+        width: 1200,
+        height: 675,
+        alt: 'Delta Impex Marine Engines & Ship Spare Parts Yard',
       },
     ],
     locale: 'en_US',
@@ -85,7 +85,7 @@ export const metadata: Metadata = {
     card: 'summary_large_image',
     title: 'Delta Impex | Marine Engine Spares & Generator Sets',
     description: 'Tested new, reconditioned, and used marine propulsion engines, generator sets, and ship spare parts dispatched globally from Bhavnagar & Alang, India.',
-    images: ['/images/hero-warehouse.png'],
+    images: ['/images/hero.jpeg'],
   },
   robots: {
     index: true,

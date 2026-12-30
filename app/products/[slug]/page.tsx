@@ -47,7 +47,7 @@ export async function generateMetadata(
     ? `${product.description.substring(0, 150)}... Buy ${product.name} at Delta Impex. High-quality marine and industrial equipment. Request a quote today.`
     : `High-quality ${product.name} specialized for marine and industrial applications. Global sourcing and delivery available at Delta Impex. Inquire now!`;
 
-  const imageUrl = product.imageUrl || "/images/hero-warehouse.png";
+  const imageUrl = product.imageUrl || "/images/hero.jpeg";
   const resolvedOgImage = imageUrl.startsWith("http")
     ? imageUrl
     : `${SITE_INFO.domain}${imageUrl}`;
@@ -123,7 +123,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
     ? product.imageUrl.startsWith("http")
       ? product.imageUrl
       : `${SITE_INFO.domain}${product.imageUrl}`
-    : `${SITE_INFO.domain}/images/hero-warehouse.png`;
+    : `${SITE_INFO.domain}/images/hero.jpeg`;
 
   return (
     <div className="min-h-screen bg-background flex flex-col">

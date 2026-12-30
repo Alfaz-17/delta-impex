@@ -35,7 +35,7 @@ export default function StructuredData() {
     "@type": "WholesaleStore",
     name: SITE_INFO.name,
     description: SITE_INFO.shortDescription,
-    image: `${SITE_INFO.domain}/images/hero-warehouse.png`,
+    image: `${SITE_INFO.domain}/images/hero.jpeg`,
     telephone: SITE_INFO.phoneIndia,
     email: SITE_INFO.email,
     address: {
