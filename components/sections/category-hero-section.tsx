@@ -16,7 +16,7 @@ export function CategoryHeroSection({
   categoryLabel?: string;
 }) {
   return (
-    <section className="relative w-full h-[100dvh] min-h-[520px] overflow-hidden flex flex-col justify-center">
+    <section className="relative w-full h-[100dvh] min-h-[540px] overflow-hidden flex flex-col justify-center">
       {/* Background Image */}
       <div className="absolute inset-0 z-0">
         <Image
@@ -24,13 +24,13 @@ export function CategoryHeroSection({
           alt="Marine propulsion engines, diesel generator sets, crankshafts, and ship spare parts yard"
           fill
           sizes="100vw"
-          className="object-cover object-bottom"
+          className="object-cover object-[58%_bottom] md:object-bottom"
           priority
         />
       </div>
 
       {/* Main Content */}
-      <div className="relative z-10 w-full section-container pt-20 pb-12">
+      <div className="relative z-10 w-full section-container pt-24 pb-16 md:pt-20 md:pb-12">
         <m.div
           initial={{ opacity: 0, x: -20 }}
           animate={{ opacity: 1, x: 0 }}

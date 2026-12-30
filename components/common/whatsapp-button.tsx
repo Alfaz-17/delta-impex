@@ -12,7 +12,7 @@ export function WhatsAppButton() {
   const whatsappUrl = `${SITE_INFO.whatsappHref}?text=${encodeURIComponent(message)}`;
 
   return (
-    <div className="fixed bottom-8 right-8 z-[100] flex flex-col items-end gap-3 group">
+    <div className="fixed bottom-5 right-5 sm:bottom-8 sm:right-8 z-[100] flex flex-col items-end gap-3 group">
 
       <motion.a
         href={whatsappUrl}
