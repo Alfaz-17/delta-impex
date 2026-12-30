@@ -4,6 +4,7 @@
 /* Lenis Smooth Scroll Essential Styles */
 html {
   scroll-behavior: smooth !important;
+  overflow-x: clip;
 }
 
 @custom-variant dark (&:is(.dark *));
@@ -46,7 +47,7 @@ html {
   --text-label: clamp(0.7rem, 0.8vw, 0.8rem);
 
   /* ── Section Spacing Tokens ── */
-  --section-px: clamp(1.5rem, 6vw, 6rem);
+  --section-px: clamp(1.25rem, 4vw, 3.5rem);
   --section-py: clamp(3rem, 6vw, 6rem);
 }
 
@@ -173,6 +174,7 @@ html {
     @apply bg-background text-foreground;
     -webkit-font-smoothing: antialiased;
     scroll-behavior: smooth;
+    overflow-x: clip;
   }
 }
 
@@ -505,4 +507,13 @@ a, button, input, select, textarea {
 }
 .custom-scrollbar::-webkit-scrollbar-thumb:hover {
   background: rgba(91, 155, 213, 0.5);
+}
+
+/* Hide scrollbars while keeping scroll behavior */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
 }

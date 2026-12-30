@@ -1,6 +1,7 @@
 "use client";
 import { Header } from "@/components/header";
 import { CategoryHeroSection } from "@/components/sections/category-hero-section";
+import { CategoryScrollerSection } from "@/components/sections/category-scroller-section";
 import dynamic from "next/dynamic";
 
 const AboutPreviewSection = dynamic(() =>
@@ -40,7 +41,7 @@ export default function HomeContent({
   marineProducts?: any[];
 }) {
   return (
-    <main className="min-h-screen bg-background">
+    <main className="min-h-screen bg-background overflow-x-clip">
       <Header />
 
       {/* 01. HERO SECTION */}
@@ -48,10 +49,14 @@ export default function HomeContent({
         heading={initialData?.heroHeading}
         subheading={initialData?.heroSubheading}
         bgImage={initialData?.heroImageUrl}
+      />
+
+      {/* 02. PRODUCT CATEGORIES SCROLLER (Right below Hero) */}
+      <CategoryScrollerSection
         categoryLabel={initialData?.heroCategoryLabel}
       />
 
-      {/* 02. MARINE & INDUSTRIAL FEATURED INVENTORY */}
+      {/* 03. MARINE & INDUSTRIAL FEATURED INVENTORY */}
       <FeaturedProductsSection
         divisionSlug="marine-industrial"
         hideTabs={true}
@@ -65,7 +70,7 @@ export default function HomeContent({
         initialProducts={marineProducts}
       />
 
-      {/* 03. ABOUT PREVIEW */}
+      {/* 04. ABOUT PREVIEW */}
       <AboutPreviewSection
         isDark={true}
         label={initialData?.aboutLabel}
@@ -78,7 +83,7 @@ export default function HomeContent({
         image={initialData?.aboutImageUrl}
       />
 
-      {/* 04. WORKSHOP, OVERHAULING & QUALITY ASSURANCE */}
+      {/* 05. WORKSHOP, OVERHAULING & QUALITY ASSURANCE */}
       <TechnologySection
         heading={initialData?.techHeading}
         description={initialData?.techDescription}
@@ -89,14 +94,14 @@ export default function HomeContent({
         items={initialData?.techItems}
       />
 
-      {/* 05. BRANDS & SEO OVERVIEW */}
+      {/* 06. BRANDS & SEO OVERVIEW */}
       <BrandsMarquee brands={initialData?.brands} />
       <SeoContentSection
         title1={initialData?.seoTitle1}
         content1={initialData?.seoContent1}
       />
 
-      {/* 06. FOOTER */}
+      {/* 07. FOOTER */}
       <FooterSection data={footerData} />
     </main>
   );

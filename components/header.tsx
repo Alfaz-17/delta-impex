@@ -80,9 +80,9 @@ export function Header() {
           <div className="flex items-center">
             <Link
               href="/"
-              className="relative h-10 w-36 md:w-44 transition-transform hover:scale-105 duration-300"
+              className="relative h-10 w-32 md:w-40 transition-transform hover:scale-105 duration-300"
             >
-              <div className="absolute top-1/2 -translate-y-1/2 left-0 w-[200px] h-[85px] md:w-[250px] md:h-[105px] mt-1 pointer-events-none">
+              <div className="absolute top-1/2 -translate-y-1/2 left-0 w-[165px] h-[70px] md:w-[195px] md:h-[82px] mt-0.5 pointer-events-none">
                 <Image
                   src="/logo.webp"
                   alt="Delta Impex Logo"
@@ -95,7 +95,7 @@ export function Header() {
           </div>
 
           {/* Desktop Navigation */}
-          <nav className="hidden lg:flex items-center gap-8 xl:gap-10 absolute left-1/2 -translate-x-1/2">
+          <nav className="hidden lg:flex items-center gap-6 xl:gap-9 absolute left-1/2 -translate-x-1/2">
             {navLinks.map((link) => {
               const isActive = pathname === link.href;
               const linkClasses = `text-[10px] font-black uppercase tracking-[0.25em] transition-all group relative whitespace-nowrap ${

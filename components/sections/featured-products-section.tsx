@@ -191,10 +191,10 @@ export function FeaturedProductsSection({
       </div>
 
       {/* Horizontal Scroller */}
-      <div className="relative z-10">
+      <div className="relative z-10 section-container">
         <div
           ref={scrollContainerRef}
-          className="flex overflow-x-auto gap-6 md:gap-8 px-[5%] md:px-[6%] pb-4 snap-x snap-mandatory no-scrollbar"
+          className="flex overflow-x-auto gap-6 md:gap-8 pb-4 snap-x snap-mandatory no-scrollbar"
           style={{ scrollSnapType: "x mandatory" }}
         >
           {isLoading ? (
