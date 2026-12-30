@@ -17,22 +17,14 @@ export function CategoryHeroSection({
 }) {
   return (
     <section className="relative w-full h-[100dvh] min-h-[540px] overflow-hidden flex flex-col justify-center">
-      {/* Background Images (Responsive Mobile & Desktop) */}
+      {/* Background Image */}
       <div className="absolute inset-0 z-0">
-        <Image
-          src={bgImage || "/images/hero-mobile.jpeg"}
-          alt="Marine propulsion engines, diesel generator sets, crankshafts, and ship spare parts yard"
-          fill
-          sizes="100vw"
-          className="object-cover object-bottom md:hidden"
-          priority
-        />
         <Image
           src={bgImage || "/images/hero.jpeg"}
           alt="Marine propulsion engines, diesel generator sets, crankshafts, and ship spare parts yard"
           fill
           sizes="100vw"
-          className="hidden md:block object-cover object-bottom"
+          className="object-cover object-[58%_bottom] md:object-bottom"
           priority
         />
       </div>
