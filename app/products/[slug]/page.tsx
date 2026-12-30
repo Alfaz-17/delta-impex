@@ -19,11 +19,16 @@ import { SITE_INFO } from "@/lib/site";
 export const revalidate = 3600; // Revalidate every hour, or when revalidatePath is called
 
 export async function generateStaticParams() {
-  await connectToDatabase();
-  const products = await Product.find({}, { slug: 1 }).lean();
-  return products.map((p: any) => ({
-    slug: p.slug,
-  }));
+  try {
+    await connectToDatabase();
+    const products = await Product.find({}, { slug: 1 }).lean();
+    return products.map((p: any) => ({
+      slug: p.slug,
+    }));
+  } catch (error) {
+    console.warn("Skipping static params prerender for /products/[slug]:", error);
+    return [];
+  }
 }
 
 export async function generateMetadata(
