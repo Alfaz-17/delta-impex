@@ -73,8 +73,8 @@ export const metadata: Metadata = {
     images: [
       {
         url: '/images/hero.jpeg',
-        width: 1200,
-        height: 675,
+        width: 1320,
+        height: 742,
         alt: 'Delta Impex Marine Engines & Ship Spare Parts Yard',
       },
     ],

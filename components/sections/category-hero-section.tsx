@@ -24,11 +24,9 @@ export function CategoryHeroSection({
           alt="Marine propulsion engines, diesel generator sets, crankshafts, and ship spare parts yard"
           fill
           sizes="100vw"
-          className="object-cover object-center"
+          className="object-cover object-bottom"
           priority
         />
-        {/* Light uniform dark overlay across entire hero section */}
-        <div className="absolute inset-0 bg-black/25" />
       </div>
 
       {/* Main Content */}
@@ -40,7 +38,7 @@ export function CategoryHeroSection({
           className="max-w-xl space-y-5"
         >
           <div className="space-y-3">
-            <h1 className="font-display font-bold text-white text-3xl sm:text-4xl md:text-[2.75rem] lg:text-[3.25rem] uppercase leading-[1.06] tracking-tight drop-shadow-md">
+            <h1 className="font-display font-bold text-white text-3xl sm:text-4xl md:text-[2.75rem] lg:text-[3.25rem] uppercase leading-[1.06] tracking-tight drop-shadow-[0_2px_14px_rgba(0,0,0,0.85)]">
               {heading ? (
                 heading.split("\n").map((line, i) => (
                   <span key={i}>
@@ -57,7 +55,7 @@ export function CategoryHeroSection({
                 </>
               )}
             </h1>
-            <p className="text-slate-100/95 text-sm sm:text-[15px] max-w-md leading-relaxed font-normal drop-shadow-sm">
+            <p className="text-white text-sm sm:text-[15px] max-w-md leading-relaxed font-normal drop-shadow-[0_2px_10px_rgba(0,0,0,0.9)]">
               {subheading ||
                 "Tested new, reconditioned, and reusable marine propulsion engines, diesel generator sets, crankshafts, and ship spare parts."}
             </p>
@@ -81,7 +79,7 @@ export function CategoryHeroSection({
             </Link>
             <Link
               href="/contact"
-              className="px-6 py-3 border border-white/35 bg-white/10 text-white backdrop-blur-sm font-display font-bold uppercase text-[11px] tracking-widest hover:bg-white hover:text-primary transition-all"
+              className="px-6 py-3 border border-white/50 bg-black/35 text-white backdrop-blur-sm font-display font-bold uppercase text-[11px] tracking-widest hover:bg-white hover:text-primary transition-all shadow-lg"
             >
               Request Quote
             </Link>
@@ -93,7 +91,7 @@ export function CategoryHeroSection({
       <a
         href="#product-categories"
         aria-label="Scroll to product categories"
-        className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 text-white/80 hover:text-white transition-colors"
+        className="absolute bottom-5 left-1/2 -translate-x-1/2 z-10 flex flex-col items-center gap-1 text-white/90 hover:text-white transition-colors drop-shadow-[0_1px_6px_rgba(0,0,0,0.85)]"
       >
         <span className="font-tech text-[8px] font-bold uppercase tracking-[0.3em]">
           Explore Categories

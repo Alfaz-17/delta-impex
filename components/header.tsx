@@ -87,7 +87,9 @@ export function Header() {
                   src="/logo.webp"
                   alt="Delta Impex Logo"
                   fill
-                  className="object-contain object-left transition-all duration-500 brightness-0 invert"
+                  className={`object-contain object-left transition-all duration-500 brightness-0 invert ${
+                    !isScrolled && isHome ? "drop-shadow-[0_2px_6px_rgba(0,0,0,0.85)]" : ""
+                  }`}
                   priority
                 />
               </div>
